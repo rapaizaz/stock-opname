@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Saya - PT Aditya Creatives Manufacturing</title>
+  <meta name="description" content="Kelola informasi akun, keamanan, dan preferensi Anda - PT Aditya Creatives Manufacturing">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Typography: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared Layout & Sidebar Stylesheet -->
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="profile-dropdown.css">
+  <link rel="stylesheet" href="profile.css">
+  <!-- Unified Sidebar Controller (Zero-Flicker & Cross-Page Persistence) -->
+  <script src="sidebar-controller.js"></script>
+</head>
+<body>
+
+  <div class="app-layout" id="appLayout">
+
+    <!-- 1. FIXED PUSH SIDEBAR (Consistent with O-Stock ACM Layout) -->
+    <aside class="sidebar-drawer" id="sidebarDrawer" aria-hidden="true">
+      <div class="sidebar-drawer-inner">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <img src="logo.png" alt="ACM Logo" class="sidebar-logo">
+            <div class="brand-text">
+              <span class="brand-title">PT Aditya Creatives</span>
+              <span class="brand-subtitle">Inventory System</span>
+            </div>
+          </div>
+          <button class="sidebar-close" id="sidebarCloseBtn" aria-label="Tutup Menu" title="Tutup Menu Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Menu Utama">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="stock-opname.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                  <path d="M9 14l2 2 4-4"></path>
+                </svg>
+                Stock Opname
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="data-barang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Data Barang
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="gudang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Gudang
+              </a>
+            </li>
+            <li class="nav-item" id="navPersetujuanItem" style="display: none;">
+              <a href="persetujuan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                Persetujuan
+                <span class="nav-badge" id="navPersetujuanBadge">3</span>
+              </a>
+            </li>
+            <li class="nav-item" id="navKeuanganItem" style="display: none;">
+              <a href="keuangan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+                Keuangan
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="laporan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Laporan
+              </a>
+            </li>
+            <li class="nav-item" id="navManageUserItem" style="display: none;">
+              <a href="manage-user.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Manage User
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- 2. MAIN WRAPPER -->
+    <div class="main-wrapper" id="mainWrapper">
+
+      <!-- TOP NAVBAR -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn nav-hamburger" id="hamburgerBtn" aria-label="Buka Menu Navigasi" title="Toggle Menu Navigasi">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1.5H21M1 8H21M1 14.5H21" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="navbar-right">
+          <!-- Notification Bell -->
+          <div class="nav-notification-wrapper">
+            <button class="nav-btn nav-bell" id="notificationBtn" aria-label="Notifikasi" title="Notifikasi Sistem">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notification-indicator" aria-hidden="true"></span>
+            </button>
+
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifikasi</h4>
+                <span class="badge-count">1 Baru</span>
+              </div>
+              <ul class="notification-list">
+                <li class="notification-item unread">
+                  <div class="noti-dot"></div>
+                  <div class="noti-text">
+                    <p class="noti-title">Profil akun &amp; pengaturan keamanan tersedia</p>
+                    <span class="noti-time">Hari ini</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Profile Badge & Dropdown -->
+          <div class="user-profile-wrapper">
+            <div class="user-profile" id="userProfileBtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+              <div class="user-avatar" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                  <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                </svg>
+              </div>
+              <div class="user-info">
+                <span class="user-name" id="navUserName">-</span>
+                <span class="user-role" id="navUserRole">-</span>
+              </div>
+              <svg class="user-profile-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <div class="user-dropdown" id="userDropdown" role="menu" aria-label="Menu Akun">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar" id="dropdownUserAvatar" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                  </svg>
+                </div>
+                <div class="dropdown-user-meta">
+                  <p class="user-fullname" id="dropdownUserFullname">-</p>
+                  <p class="user-email" id="dropdownUserEmail">-</p>
+                  <span class="dropdown-role-badge" id="dropdownUserRole">-</span>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="profile.html" class="dropdown-link is-current" id="btnViewProfile" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Profil Saya
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=security" class="dropdown-link" id="btnViewSecurity" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Ubah Password
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=activities" class="dropdown-link" id="btnViewActivities" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Aktivitas Saya
+                  </a>
+                </li>
+              </ul>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu dropdown-menu-footer">
+                <li>
+                  <button type="button" class="dropdown-link logout-btn" id="logoutBtn" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Keluar
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. MAIN PROFILE CONTENT -->
+      <main class="dashboard-main">
+        <div class="dashboard-container">
+
+          <!-- Page Title -->
+          <section class="profile-page-header">
+            <h1 class="profile-page-title">Profil Saya</h1>
+            <p class="profile-page-subtitle">Kelola informasi akun, keamanan, dan preferensi Anda.</p>
+          </section>
+
+          <!-- Feedback Banner -->
+          <div class="profile-alert-banner" id="profileAlertBanner" role="status" style="display: none;">
+            <span id="profileAlertMessage"></span>
+          </div>
+
+          <!-- Hero Banner Card -->
+          <section class="profile-hero-card" aria-label="Ringkasan Akun">
+            <div class="profile-hero-wave" aria-hidden="true"></div>
+
+            <div class="profile-hero-left">
+              <div class="profile-avatar-wrap">
+                <div class="profile-hero-avatar" id="bannerAvatarBox">
+                  <svg width="46" height="46" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                    <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                  </svg>
+                </div>
+
+                <button type="button" class="avatar-camera-btn" id="btnChangeAvatar" title="Kelola Foto Profil" aria-label="Ubah atau hapus foto profil" aria-haspopup="true" aria-expanded="false">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                </button>
+
+                <div class="avatar-action-menu" id="avatarActionMenu" role="menu">
+                  <button type="button" class="avatar-action-item" id="btnUploadNewAvatar" role="menuitem">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Unggah Foto Baru
+                  </button>
+                  <button type="button" class="avatar-action-item is-danger" id="btnRemoveAvatar" role="menuitem" style="display: none;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    </svg>
+                    Hapus Foto Profil
+                  </button>
+                </div>
+                <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+              </div>
+
+              <div class="profile-hero-info">
+                <div class="profile-hero-name-row">
+                  <h2 class="profile-hero-name" id="bannerUserName">Memuat profil...</h2>
+                  <span class="profile-hero-role-pill" id="bannerUserRole">-</span>
+                </div>
+                <div class="profile-hero-meta-list">
+                  <div class="profile-hero-meta-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                      <path d="M9 22v-4h6v4"></path>
+                      <path d="M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"></path>
+                    </svg>
+                    <span id="bannerCompany">PT Aditya Creatives Manufacturing</span>
+                  </div>
+                  <div class="profile-hero-meta-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <span id="bannerUserEmail">-</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-hero-right">
+              <span class="profile-status-pill" id="bannerStatusPill">
+                <span class="profile-status-dot" aria-hidden="true"></span>
+                <span id="bannerStatusText">Akun Aktif</span>
+              </span>
+              <div class="profile-registered-box">
+                <span class="profile-registered-label">Terdaftar sejak</span>
+                <span class="profile-registered-value">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span id="bannerCreatedAt">-</span>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Navigation Tabs -->
+          <div class="profile-tabs-bar" role="tablist" aria-label="Bagian Profil">
+            <button type="button" class="profile-tab-btn is-active" id="tabBtnAccount" data-tab="account" role="tab" aria-selected="true" aria-controls="tabPanelAccount">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <circle cx="8" cy="10" r="2.2"></circle>
+                <path d="M5.5 16c.6-1.5 1.8-2.3 2.5-2.3s1.9.8 2.5 2.3"></path>
+                <line x1="14" y1="10" x2="19" y2="10"></line>
+                <line x1="14" y1="14" x2="18" y2="14"></line>
+              </svg>
+              Informasi Akun
+            </button>
+            <button type="button" class="profile-tab-btn" id="tabBtnSecurity" data-tab="security" role="tab" aria-selected="false" aria-controls="tabPanelSecurity">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Keamanan
+            </button>
+            <button type="button" class="profile-tab-btn" id="tabBtnActivities" data-tab="activities" role="tab" aria-selected="false" aria-controls="tabPanelActivities">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Aktivitas Saya
+            </button>
+            <button type="button" class="profile-tab-btn" id="tabBtnPreferences" data-tab="preferences" role="tab" aria-selected="false" aria-controls="tabPanelPreferences">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              Preferensi
+            </button>
+          </div>
+
+          <!-- TAB 1: INFORMASI AKUN -->
+          <section class="profile-tab-panel is-active" id="tabPanelAccount" role="tabpanel" aria-labelledby="tabBtnAccount">
+            <div class="profile-cards-grid">
+
+              <!-- Card 1: Informasi Pribadi -->
+              <div class="profile-card">
+                <div class="profile-card-header">
+                  <div class="profile-card-title-group">
+                    <div class="profile-card-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <circle cx="8" cy="10" r="2.2"></circle>
+                        <path d="M5.5 16c.6-1.5 1.8-2.3 2.5-2.3s1.9.8 2.5 2.3"></path>
+                        <line x1="14" y1="10" x2="19" y2="10"></line>
+                        <line x1="14" y1="14" x2="18" y2="14"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="profile-card-title">Informasi Pribadi</h3>
+                      <p class="profile-card-subtitle">Data dasar akun Anda.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pending Email Verification Box (visible when SMTP verification pending) -->
+                <div class="pending-email-box" id="pendingEmailBox" style="display: none;">
+                  <div class="pending-email-title">Menunggu Verifikasi Email Baru</div>
+                  <p class="pending-email-desc" id="pendingEmailDesc">Masukkan kode OTP 6 digit yang dikirim ke email baru Anda.</p>
+                  <div class="pending-email-row">
+                    <input type="text" id="pendingEmailOtpInput" class="pending-email-input" maxlength="6" placeholder="000000" inputmode="numeric">
+                    <button type="button" class="btn-primary-profile btn-sm-profile" id="btnVerifyEmailOtp">Verifikasi Email</button>
+                    <button type="button" class="btn-secondary-profile btn-sm-profile" id="btnCancelPendingEmail">Batalkan</button>
+                  </div>
+                </div>
+
+                <form id="personalInfoForm" novalidate>
+                  <div class="profile-form-group">
+                    <label for="inputFullName" class="profile-form-label">Nama Lengkap<span class="profile-req-star">*</span></label>
+                    <div class="profile-input-wrap">
+                      <span class="profile-input-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                      </span>
+                      <input type="text" id="inputFullName" name="name" class="profile-input" maxlength="100" readonly required>
+                    </div>
+                    <p class="profile-field-error" id="errFullName"></p>
+                  </div>
+
+                  <div class="profile-form-group">
+                    <label for="inputEmail" class="profile-form-label">Email<span class="profile-req-star">*</span></label>
+                    <div class="profile-input-wrap">
+                      <span class="profile-input-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                          <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                      </span>
+                      <input type="email" id="inputEmail" name="email" class="profile-input" maxlength="100" readonly required>
+                    </div>
+                    <p class="profile-field-hint" id="emailVerificationHint"></p>
+                    <p class="profile-field-error" id="errEmail"></p>
+                  </div>
+
+                  <!-- Password confirmation required when Email changes -->
+                  <div class="profile-form-group" id="emailConfirmPasswordGroup" style="display: none;">
+                    <label for="inputEmailCurrentPassword" class="profile-form-label">Password Saat Ini<span class="profile-req-star">*</span></label>
+                    <div class="profile-input-wrap">
+                      <span class="profile-input-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                      </span>
+                      <input type="password" id="inputEmailCurrentPassword" class="profile-input" placeholder="Masukkan password saat ini untuk ubah email">
+                    </div>
+                    <p class="profile-field-hint">Diperlukan untuk mengonfirmasi perubahan alamat email login Anda.</p>
+                  </div>
+
+                  <div class="profile-form-group">
+                    <label for="inputUsername" class="profile-form-label">Username</label>
+                    <div class="profile-input-wrap">
+                      <span class="profile-prefix-at">@</span>
+                      <input type="text" id="inputUsername" name="username" class="profile-input is-locked" readonly tabindex="-1">
+                    </div>
+                  </div>
+
+                  <div class="profile-form-actions">
+                    <button type="button" class="btn-primary-profile" id="btnEditPersonalInfo">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                      </svg>
+                      Edit Informasi
+                    </button>
+                    <button type="submit" class="btn-primary-profile" id="btnSavePersonalInfo" style="display: none;">Simpan Perubahan</button>
+                    <button type="button" class="btn-secondary-profile" id="btnCancelPersonalInfo" style="display: none;">Batal</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Card 2: Informasi Akun (Read-Only Metadata) -->
+              <div class="profile-card">
+                <div class="profile-card-header">
+                  <div class="profile-card-title-group">
+                    <div class="profile-card-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <circle cx="8" cy="10" r="2.2"></circle>
+                        <path d="M5.5 16c.6-1.5 1.8-2.3 2.5-2.3s1.9.8 2.5 2.3"></path>
+                        <line x1="14" y1="10" x2="19" y2="10"></line>
+                        <line x1="14" y1="14" x2="18" y2="14"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="profile-card-title">Informasi Akun</h3>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="account-info-list">
+                  <div class="account-info-row">
+                    <span class="account-info-key">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                      </svg>
+                      Role / Hak Akses
+                    </span>
+                    <span class="account-info-val">
+                      <span class="account-pill is-blue" id="metaRoleBadge">-</span>
+                    </span>
+                  </div>
+
+                  <div class="account-info-row">
+                    <span class="account-info-key">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                      </svg>
+                      Penugasan Gudang
+                    </span>
+                    <span class="account-info-val" id="metaWarehouse">-</span>
+                  </div>
+
+                  <div class="account-info-row">
+                    <span class="account-info-key">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                      Terakhir Login
+                    </span>
+                    <span class="account-info-val" id="metaLastLogin">-</span>
+                  </div>
+
+                  <div class="account-info-row">
+                    <span class="account-info-key">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                      </svg>
+                      Perangkat Terakhir
+                    </span>
+                    <span class="account-info-val" id="metaLastDevice">-</span>
+                  </div>
+
+                  <div class="account-info-row">
+                    <span class="account-info-key">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                      </svg>
+                      Status Akun
+                    </span>
+                    <span class="account-info-val">
+                      <span class="account-pill is-green" id="metaStatusBadge">-</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: KEAMANAN -->
+          <section class="profile-tab-panel" id="tabPanelSecurity" role="tabpanel" aria-labelledby="tabBtnSecurity">
+            <div class="profile-cards-grid">
+
+              <!-- Card A: Ubah Password -->
+              <div class="profile-card">
+                <div class="profile-card-header">
+                  <div class="profile-card-title-group">
+                    <div class="profile-card-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="profile-card-title">Ubah Password</h3>
+                      <p class="profile-card-subtitle">Semua sesi aktif akan diakhiri setelah password diperbarui.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <form id="changePasswordForm" novalidate>
+                  <div class="profile-form-group">
+                    <label for="inputCurrentPassword" class="profile-form-label">Password Saat Ini<span class="profile-req-star">*</span></label>
+                    <div class="profile-input-wrap">
+                      <span class="profile-input-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                      </span>
+                      <input type="password" id="inputCurrentPassword" class="profile-input has-right-btn" placeholder="Masukkan password saat ini" required>
+                      <button type="button" class="profile-pwd-toggle" data-target="inputCurrentPassword" aria-label="Tampilkan password saat ini"></button>
+                    </div>
+                  </div>
+
+                  <div class="profile-form-group">
+                    <label for="inputNewPassword" class="profile-form-label">Password Baru<span class="profile-req-star">*</span></label>
+                    <div class="profile-input-wrap">
+                      <span class="profile-input-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                      </span>
+                      <input type="password" id="inputNewPassword" class="profile-input has-right-btn" placeholder="Minimal 12 karakter" required>
+                      <button type="button" class="profile-pwd-toggle" data-target="inputNewPassword" aria-label="Tampilkan password baru"></button>
+                    </div>
+                  </div>
+
+                  <div class="profile-form-group">
+                    <label for="inputConfirmNewPassword" class="profile-form-label">Konfirmasi Password Baru<span class="profile-req-star">*</span></label>
+                    <div class="profile-input-wrap">
+                      <span class="profile-input-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                      <input type="password" id="inputConfirmNewPassword" class="profile-input has-right-btn" placeholder="Ulangi password baru" required>
+                      <button type="button" class="profile-pwd-toggle" data-target="inputConfirmNewPassword" aria-label="Tampilkan konfirmasi password baru"></button>
+                    </div>
+                  </div>
+
+                  <ul class="pwd-checklist" id="pwdPolicyChecklist">
+                    <li class="pwd-check-item" id="chkLen"><span class="pwd-check-dot"></span>Minimal 12 karakter</li>
+                    <li class="pwd-check-item" id="chkUpperLowerDigit"><span class="pwd-check-dot"></span>Kombinasi huruf besar, huruf kecil, dan angka</li>
+                    <li class="pwd-check-item" id="chkMatch"><span class="pwd-check-dot"></span>Konfirmasi password baru cocok</li>
+                  </ul>
+
+                  <p class="profile-field-error" id="errChangePassword"></p>
+
+                  <div class="profile-form-actions">
+                    <button type="submit" class="btn-primary-profile" id="btnSubmitPassword">Simpan Password Baru</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Card B: Sesi Aktif -->
+              <div class="profile-card">
+                <div class="profile-card-header">
+                  <div class="profile-card-title-group">
+                    <div class="profile-card-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="profile-card-title">Sesi Aktif</h3>
+                      <p class="profile-card-subtitle">Perangkat dan sesi yang sedang login pada akun Anda.</p>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-secondary-profile btn-sm-profile" id="btnRefreshSessions">Muat Ulang</button>
+                </div>
+
+                <div class="sessions-list" id="sessionsList">
+                  <div class="empty-state-box">Memuat daftar sesi aktif...</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: AKTIVITAS SAYA -->
+          <section class="profile-tab-panel" id="tabPanelActivities" role="tabpanel" aria-labelledby="tabBtnActivities">
+            <div class="profile-card">
+              <div class="profile-card-header">
+                <div class="profile-card-title-group">
+                  <div class="profile-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="profile-card-title">Aktivitas Saya</h3>
+                    <p class="profile-card-subtitle">Riwayat aktivitas pribadi yang tercatat oleh sistem untuk akun Anda.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="activities-toolbar">
+                <div class="activities-filter-field">
+                  <label for="filterActivityType" class="activities-filter-label">Jenis Aktivitas</label>
+                  <select id="filterActivityType" class="activities-select">
+                    <option value="all">Semua Aktivitas</option>
+                    <option value="auth">Autentikasi &amp; Sesi</option>
+                    <option value="profile">Profil &amp; Keamanan</option>
+                    <option value="opname">Stock Opname</option>
+                    <option value="items">Data Barang &amp; Stok</option>
+                    <option value="warehouses">Gudang &amp; Area</option>
+                    <option value="users" id="optActivityUsers">Manajemen Pengguna</option>
+                  </select>
+                </div>
+
+                <div class="activities-filter-field">
+                  <label for="filterActivityStart" class="activities-filter-label">Dari Tanggal</label>
+                  <input type="date" id="filterActivityStart" class="activities-date-input">
+                </div>
+
+                <div class="activities-filter-field">
+                  <label for="filterActivityEnd" class="activities-filter-label">Sampai Tanggal</label>
+                  <input type="date" id="filterActivityEnd" class="activities-date-input">
+                </div>
+
+                <button type="button" class="btn-secondary-profile btn-sm-profile" id="btnResetActivityFilter" style="height: 38px;">Reset</button>
+              </div>
+
+              <div class="activities-table-wrap">
+                <table class="activities-table">
+                  <thead>
+                    <tr>
+                      <th>Tanggal &amp; Waktu</th>
+                      <th>Jenis Aktivitas</th>
+                      <th>Deskripsi</th>
+                      <th>Perangkat / IP</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="activitiesTableBody">
+                    <tr>
+                      <td colspan="5" class="empty-state-box">Memuat riwayat aktivitas...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="activities-pagination">
+                <span id="activitiesPaginationSummary">Menampilkan 0 aktivitas</span>
+                <div class="pagination-controls" id="activitiesPaginationControls"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: PREFERENSI -->
+          <section class="profile-tab-panel" id="tabPanelPreferences" role="tabpanel" aria-labelledby="tabBtnPreferences">
+            <div class="profile-card preferences-card-single">
+              <div class="profile-card-header">
+                <div class="profile-card-title-group">
+                  <div class="profile-card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="4" y1="21" x2="4" y2="14"></line>
+                      <line x1="4" y1="10" x2="4" y2="3"></line>
+                      <line x1="12" y1="21" x2="12" y2="12"></line>
+                      <line x1="12" y1="8" x2="12" y2="3"></line>
+                      <line x1="20" y1="21" x2="20" y2="16"></line>
+                      <line x1="20" y1="12" x2="20" y2="3"></line>
+                      <line x1="1" y1="14" x2="7" y2="14"></line>
+                      <line x1="9" y1="8" x2="15" y2="8"></line>
+                      <line x1="17" y1="16" x2="23" y2="16"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="profile-card-title">Preferensi Aplikasi</h3>
+                    <p class="profile-card-subtitle">Pengaturan nyata yang disimpan ke akun Anda dan langsung diterapkan di aplikasi.</p>
+                  </div>
+                </div>
+              </div>
+
+              <form id="preferencesForm">
+                <div class="pref-option-row">
+                  <div class="pref-option-info">
+                    <h4>Format Tanggal</h4>
+                    <p>Menentukan cara tanggal ditampilkan pada informasi profil dan riwayat aktivitas.</p>
+                  </div>
+                  <select id="prefDateFormat" class="pref-select">
+                    <option value="DD_MMM_YYYY">12 Nov 2026 (DD MMM YYYY)</option>
+                    <option value="DD_MM_YYYY">12/11/2026 (DD/MM/YYYY)</option>
+                    <option value="YYYY_MM_DD">2026-11-12 (YYYY-MM-DD)</option>
+                  </select>
+                </div>
+
+                <div class="pref-option-row">
+                  <div class="pref-option-info">
+                    <h4>Jumlah Baris Tabel per Halaman</h4>
+                    <p>Menentukan jumlah baris default yang ditampilkan pada daftar riwayat aktivitas.</p>
+                  </div>
+                  <select id="prefRowsPerPage" class="pref-select">
+                    <option value="10">10 baris per halaman</option>
+                    <option value="15">15 baris per halaman</option>
+                    <option value="20">20 baris per halaman</option>
+                    <option value="50">50 baris per halaman</option>
+                  </select>
+                </div>
+
+                <div class="pref-option-row">
+                  <div class="pref-option-info">
+                    <h4>Indikator Notifikasi Sistem</h4>
+                    <p>Tampilkan titik indikator notifikasi pada ikon lonceng di bilah navigasi atas.</p>
+                  </div>
+                  <label class="pref-switch" aria-label="Aktifkan indikator notifikasi sistem">
+                    <input type="checkbox" id="prefInAppNotifications" checked>
+                    <span class="pref-switch-slider"></span>
+                  </label>
+                </div>
+
+                <div class="profile-form-actions" style="margin-top: 20px;">
+                  <button type="submit" class="btn-primary-profile" id="btnSavePreferences">Simpan Preferensi</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="api-config.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="realtime-client.js"></script>
+  <script src="account-menu.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,182 @@
+/* ============================================================================
+   PT ADITYA CREATIVES MANUFACTURING - UNIFIED NAVBAR ACCOUNT DROPDOWN
+   Shared non-destructive enhancement for existing .navbar user profile menu
+   ============================================================================ */
+
+.user-profile {
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+}
+
+.user-avatar {
+  overflow: hidden;
+  position: relative;
+}
+
+.user-avatar-img,
+.dropdown-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+.user-profile-caret {
+  color: #64748B;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.user-profile[aria-expanded="true"] .user-profile-caret {
+  transform: rotate(180deg);
+  color: #0F172A;
+}
+
+.user-dropdown {
+  width: 256px;
+  top: calc(100% + 10px);
+  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+  z-index: 80;
+}
+
+.user-dropdown.is-open,
+.user-dropdown.active {
+  display: flex;
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: #FFFFFF;
+}
+
+.dropdown-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #0A3A82;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(10, 58, 130, 0.22);
+}
+
+.dropdown-user-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.dropdown-header .user-fullname {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-header .user-email {
+  font-size: 12px;
+  color: #64748B;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-role-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  background-color: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.dropdown-role-badge.role-operator {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.dropdown-role-badge.role-pimpinan {
+  background-color: #EDE9FE;
+  color: #6D28D9;
+}
+
+.dropdown-menu {
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+}
+
+.dropdown-menu-footer {
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+}
+
+.dropdown-link {
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+  gap: 10px;
+}
+
+.dropdown-link svg {
+  flex-shrink: 0;
+  color: #64748B;
+}
+
+.dropdown-link:hover,
+.dropdown-link:focus-visible {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  outline: none;
+}
+
+.dropdown-link.is-current {
+  background-color: #EFF6FF;
+  color: #1D4ED8;
+  font-weight: 600;
+}
+
+.dropdown-link.is-current svg {
+  color: #1D4ED8;
+}
+
+.dropdown-link.logout-btn {
+  color: #EF4444;
+  font-weight: 500;
+}
+
+.dropdown-link.logout-btn svg {
+  color: #EF4444;
+}
+
+.dropdown-link.logout-btn:hover,
+.dropdown-link.logout-btn:focus-visible {
+  background-color: #FEF2F2;
+  color: #DC2626;
+}
+
+@media (max-width: 576px) {
+  .user-dropdown {
+    width: 244px;
+    right: -4px;
+  }
+}
+

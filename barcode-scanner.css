@@ -1,0 +1,458 @@
+/* ==========================================================================
+   O-STOCK ACM — REUSABLE BARCODE SCANNER COMPONENT STYLES
+   Scoped styles matching Figma reference without modifying global CSS.
+   ========================================================================== */
+
+.scanner-popover {
+  position: fixed;
+  z-index: 108;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  display: none;
+}
+
+.scanner-popover.active {
+  display: block;
+}
+
+.scanner-panel {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.2), 0 4px 12px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  width: 100%;
+}
+
+.scanner-panel--embedded {
+  box-shadow: none;
+  border-color: #E2E8F0;
+}
+
+/* Header Tabs + Close Button */
+.scanner-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #F1F5F9;
+  padding: 0 10px 0 16px;
+  background-color: #FFFFFF;
+}
+
+.scanner-tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.scanner-tab-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 12px 2px 11px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748B;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.scanner-tab-btn:hover {
+  color: #0F172A;
+}
+
+.scanner-tab-btn.active {
+  color: #0066FF;
+  font-weight: 600;
+}
+
+.scanner-tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: #0066FF;
+  border-radius: 2px 2px 0 0;
+}
+
+.scanner-tab-btn:focus-visible,
+.scanner-panel-close-btn:focus-visible,
+.scanner-refresh-btn:focus-visible,
+.scanner-camera-select:focus-visible,
+.scanner-manual-input:focus-visible,
+.scanner-manual-submit:focus-visible {
+  outline: 2px solid #0066FF;
+  outline-offset: 1px;
+}
+
+.scanner-panel-close-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #64748B;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.scanner-panel-close-btn:hover {
+  background-color: #F1F5F9;
+  color: #0F172A;
+}
+
+/* Camera Tab Content */
+.scanner-camera-pane {
+  padding: 14px;
+}
+
+.scanner-viewport-box {
+  position: relative;
+  width: 100%;
+  height: 170px;
+  background-color: #0F172A;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.scanner-panel--embedded .scanner-viewport-box {
+  height: 215px;
+}
+
+.scanner-reader-host {
+  width: 100%;
+  height: 100%;
+}
+
+.scanner-reader-host video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+/* Hide library default shader box so our crisp Figma corner brackets show cleanly */
+.scanner-reader-host #qr-shaded-region {
+  display: none !important;
+}
+
+/* Figma Target Brackets & Horizontal Scan Line */
+.scanner-guide-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanner-guide-frame {
+  position: relative;
+  width: 72%;
+  height: 68%;
+}
+
+.scanner-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(255, 255, 255, 0.92);
+  border-style: solid;
+}
+
+.scanner-corner--tl {
+  top: 0;
+  left: 0;
+  border-width: 2.5px 0 0 2.5px;
+  border-top-left-radius: 4px;
+}
+
+.scanner-corner--tr {
+  top: 0;
+  right: 0;
+  border-width: 2.5px 2.5px 0 0;
+  border-top-right-radius: 4px;
+}
+
+.scanner-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2.5px 2.5px;
+  border-bottom-left-radius: 4px;
+}
+
+.scanner-corner--br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2.5px 2.5px 0;
+  border-bottom-right-radius: 4px;
+}
+
+.scanner-laser-line {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.15), #3B82F6 25%, #60A5FA 50%, #3B82F6 75%, rgba(59, 130, 246, 0.15));
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.85);
+  animation: scannerPulse 2.1s ease-in-out infinite;
+}
+
+@keyframes scannerPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Loading / Error State Overlay inside Camera Box */
+.scanner-state-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-color: rgba(15, 23, 42, 0.9);
+  color: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px 16px;
+  gap: 10px;
+}
+
+.scanner-state-overlay.hidden {
+  display: none;
+}
+
+.scanner-state-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.4;
+}
+
+.scanner-state-desc {
+  font-size: 11.5px;
+  color: #CBD5E1;
+  line-height: 1.45;
+  max-width: 260px;
+}
+
+.scanner-state-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.scanner-state-btn {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background-color: rgba(30, 41, 59, 0.85);
+  color: #F8FAFC;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scanner-state-btn:hover {
+  background-color: rgba(51, 65, 85, 0.95);
+}
+
+.scanner-state-btn--primary {
+  background-color: #0066FF;
+  border-color: #0066FF;
+  color: #FFFFFF;
+}
+
+.scanner-state-btn--primary:hover {
+  background-color: #0052CC;
+}
+
+.scanner-guide-hint {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748B;
+  margin: 10px 0 12px;
+}
+
+.scanner-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scanner-camera-select-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 10px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+}
+
+.scanner-camera-icon {
+  color: #475569;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.scanner-camera-select {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  outline: none;
+}
+
+.scanner-refresh-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  color: #475569;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.scanner-refresh-btn:hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+.scanner-refresh-btn.spinning svg {
+  animation: scannerSpin 0.8s linear infinite;
+}
+
+@keyframes scannerSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Manual / USB HID Tab Content */
+.scanner-manual-pane {
+  padding: 14px;
+}
+
+.scanner-manual-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.scanner-manual-hint {
+  font-size: 11.5px;
+  color: #64748B;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.scanner-manual-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scanner-manual-input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #0F172A;
+  background-color: #FFFFFF;
+}
+
+.scanner-manual-submit {
+  height: 38px;
+  padding: 0 16px;
+  background-color: #0066FF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.scanner-manual-submit:hover {
+  background-color: #0052CC;
+}
+
+.scanner-manual-error {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #B91C1C;
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  padding: 7px 10px;
+  border-radius: 6px;
+  display: none;
+}
+
+.scanner-manual-error.visible {
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .scanner-popover {
+    width: calc(100vw - 24px);
+    left: 12px !important;
+    right: 12px !important;
+  }
+
+  .scanner-manual-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .scanner-manual-submit {
+    width: 100%;
+  }
+}
+

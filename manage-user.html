@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage User - PT Aditya Creatives Manufacturing</title>
+  <meta name="description" content="Halaman Manage User - PT Aditya Creatives Manufacturing">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Typography: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared Layout Stylesheet (Fixed Push Sidebar, Navbar, Reset) -->
+  <link rel="stylesheet" href="dashboard.css">
+
+  <!-- Manage User Specific Stylesheet -->
+  <link rel="stylesheet" href="manage-user.css">
+  <link rel="stylesheet" href="profile-dropdown.css">
+  <!-- Unified Sidebar Controller (Zero-Flicker & Cross-Page Persistence) -->
+  <script src="sidebar-controller.js"></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       APP LAYOUT (Unified Push & Fixed Sidebar Architecture)
+       ========================================================================= -->
+  <div class="app-layout" id="appLayout">
+
+    <!-- =======================================================================
+         1. FIXED PUSH SIDEBAR (Pinned to Left Viewport, 100dvh)
+         ======================================================================= -->
+    <aside class="sidebar-drawer" id="sidebarDrawer" aria-hidden="true">
+      <div class="sidebar-drawer-inner">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <img src="logo.png" alt="ACM Logo" class="sidebar-logo">
+            <div class="brand-text">
+              <span class="brand-title">PT Aditya Creatives</span>
+              <span class="brand-subtitle">Inventory System</span>
+            </div>
+          </div>
+          <button class="sidebar-close" id="sidebarCloseBtn" aria-label="Tutup Menu" title="Tutup Menu Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="stock-opname.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Stock Opname
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="data-barang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Master Data Barang
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="gudang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Gudang
+              </a>
+            </li>
+            <li class="nav-item" id="navPersetujuanItem" style="display: none;">
+              <a href="persetujuan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                Persetujuan
+                <span class="nav-badge" id="navPersetujuanBadge">3</span>
+              </a>
+            </li>
+            <li class="nav-item" id="navKeuanganItem" style="display: none;">
+              <a href="keuangan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+                Keuangan
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="laporan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Laporan
+              </a>
+            </li>
+            <li class="nav-item active" id="navManageUserItem" style="display: none;">
+              <a href="manage-user.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Manage User
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile-Only Overlay (strictly inactive on desktop) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- =======================================================================
+         2. MAIN WRAPPER (Navbar + Manage User Content)
+         ======================================================================= -->
+    <div class="main-wrapper" id="mainWrapper">
+
+      <!-- TOP NAVBAR -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn nav-hamburger" id="hamburgerBtn" aria-label="Buka Menu Navigasi" title="Toggle Menu Navigasi">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1.5H21M1 8H21M1 14.5H21" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="navbar-right">
+          <div class="nav-notification-wrapper">
+            <button class="nav-btn nav-bell" id="notificationBtn" aria-label="Notifikasi" title="Notifikasi Sistem">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notification-indicator" aria-hidden="true"></span>
+            </button>
+
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifikasi</h4>
+                <span class="badge-count">1 Baru</span>
+              </div>
+              <ul class="notification-list">
+                <li class="notification-item unread">
+                  <div class="noti-dot"></div>
+                  <div class="noti-text">
+                    <p class="noti-title">Pengelolaan hak akses pengguna aktif</p>
+                    <span class="noti-time">Hari ini</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="user-profile-wrapper">
+            <div class="user-profile" id="userProfileBtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+              <div class="user-avatar" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                  <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                </svg>
+              </div>
+              <div class="user-info">
+                <span class="user-name" id="navUserName">-</span>
+                <span class="user-role" id="navUserRole">Admin</span>
+              </div>
+              <svg class="user-profile-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <div class="user-dropdown" id="userDropdown" role="menu" aria-label="Menu Akun">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar" id="dropdownUserAvatar" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                  </svg>
+                </div>
+                <div class="dropdown-user-meta">
+                  <p class="user-fullname" id="dropdownUserFullname">-</p>
+                  <p class="user-email" id="dropdownUserEmail">-</p>
+                  <span class="dropdown-role-badge" id="dropdownUserRole">Admin</span>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="profile.html" class="dropdown-link" id="btnViewProfile" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Profil Saya
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=security" class="dropdown-link" id="btnViewSecurity" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Ubah Password
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=activities" class="dropdown-link" id="btnViewActivities" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Aktivitas Saya
+                  </a>
+                </li>
+              </ul>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu dropdown-menu-footer">
+                <li>
+                  <button type="button" class="dropdown-link logout-btn" id="logoutBtn" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Keluar
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =======================================================================
+           3. MAIN MANAGE USER CONTENT AREA
+           ======================================================================= -->
+      <main class="dashboard-main">
+        <div class="dashboard-container">
+
+          <!-- Header Section -->
+          <section class="manage-user-header">
+            <h1 class="manage-user-title">Manage User</h1>
+            <p class="manage-user-desc">Kelola akun dan hak akses pengguna aplikasi.</p>
+          </section>
+
+          <!-- 4 Summary Stat Cards -->
+          <section class="stat-grid-4" aria-label="Ringkasan Pengguna">
+            <article class="stat-card">
+              <div class="stat-icon-box bg-blue" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Total Pengguna</span>
+                <strong class="stat-number" id="statTotalUsers">0</strong>
+                <span class="stat-unit">akun</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon-box bg-green" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Pengguna Aktif</span>
+                <strong class="stat-number" id="statActiveUsers">0</strong>
+                <span class="stat-unit">akun</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon-box bg-red" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="8.5" cy="7" r="4"></circle>
+                  <line x1="18" y1="8" x2="23" y2="13"></line>
+                  <line x1="23" y1="8" x2="18" y2="13"></line>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Pengguna Nonaktif</span>
+                <strong class="stat-number" id="statInactiveUsers">0</strong>
+                <span class="stat-unit">akun</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon-box bg-amber" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Total Role</span>
+                <strong class="stat-number" id="statTotalRoles">3</strong>
+                <span class="stat-unit">jenis</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Search & Filter Toolbar -->
+          <section class="mu-toolbar" aria-label="Pencarian dan Filter Pengguna">
+            <div class="mu-search-wrap">
+              <span class="mu-search-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="userSearchInput"
+                class="mu-search-input"
+                placeholder="Cari nama, username, atau email..."
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="mu-filter-group">
+              <select id="filterRoleSelect" class="mu-select" aria-label="Filter Role">
+                <option value="all">Semua Role</option>
+                <option value="admin">Admin</option>
+                <option value="operator">Operator</option>
+                <option value="pimpinan">Pimpinan</option>
+              </select>
+
+              <select id="filterStatusSelect" class="mu-select" aria-label="Filter Status">
+                <option value="all">Semua Status</option>
+                <option value="aktif">Aktif</option>
+                <option value="nonaktif">Nonaktif</option>
+              </select>
+
+              <button type="button" id="btnAddUser" class="mu-btn-add">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Tambah Pengguna
+              </button>
+            </div>
+          </section>
+
+          <!-- Users Table Card -->
+          <section class="mu-table-card" aria-label="Daftar Pengguna">
+            <div class="mu-table-responsive">
+              <table class="mu-table" id="manageUserTable">
+                <thead>
+                  <tr>
+                    <th class="col-no">No</th>
+                    <th class="col-name">Nama Lengkap</th>
+                    <th class="col-username">Username</th>
+                    <th class="col-email">Email</th>
+                    <th class="col-role">Role</th>
+                    <th class="col-area">Area / Gudang</th>
+                    <th class="col-status">Status</th>
+                    <th class="col-aksi">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="manageUserTableBody">
+                  <tr>
+                    <td colspan="8" class="mu-table-empty">Memuat data pengguna...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Pagination -->
+          <div class="mu-pagination-row" id="muPaginationRow">
+            <div class="mu-pagination-info" id="muPaginationInfo">
+              Menampilkan 0 - 0 dari 0 data
+            </div>
+            <div class="mu-pagination-controls" id="muPaginationControls"></div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. MODAL TAMBAH / EDIT PENGGUNA (Matching Figma Overlay)
+       ========================================================================= -->
+  <div class="mu-modal-backdrop" id="userModalBackdrop" aria-hidden="true">
+    <div class="mu-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+      <div class="mu-modal-header">
+        <h2 class="mu-modal-title" id="userModalTitle">Tambah Pengguna</h2>
+        <button type="button" class="mu-modal-close" id="userModalCloseBtn" aria-label="Tutup dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="userForm" class="mu-modal-body" novalidate>
+        <input type="hidden" id="editUserId" value="">
+
+        <div class="mu-form-alert" id="userFormAlert" role="alert"></div>
+
+        <!-- Nama Lengkap -->
+        <div class="mu-form-row">
+          <label for="userNamaInput" class="mu-form-label">
+            Nama Lengkap <span class="req-star">*</span>
+          </label>
+          <div class="mu-form-control-wrap">
+            <input type="text" id="userNamaInput" class="mu-form-input" placeholder="Masukkan nama lengkap" maxlength="100" required>
+          </div>
+        </div>
+
+        <!-- Username -->
+        <div class="mu-form-row">
+          <label for="userUsernameInput" class="mu-form-label">
+            Username <span class="req-star">*</span>
+          </label>
+          <div class="mu-form-control-wrap">
+            <input type="text" id="userUsernameInput" class="mu-form-input" placeholder="Masukkan username" maxlength="50" required>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mu-form-row">
+          <label for="userEmailInput" class="mu-form-label">
+            Email <span class="req-star">*</span>
+          </label>
+          <div class="mu-form-control-wrap">
+            <input type="email" id="userEmailInput" class="mu-form-input" placeholder="Masukkan email" maxlength="100" required>
+          </div>
+        </div>
+
+        <!-- Role -->
+        <div class="mu-form-row">
+          <label for="userRoleSelect" class="mu-form-label">
+            Role <span class="req-star">*</span>
+          </label>
+          <div class="mu-form-control-wrap">
+            <select id="userRoleSelect" class="mu-form-select" required>
+              <option value="operator">Operator</option>
+              <option value="admin">Admin</option>
+              <option value="pimpinan">Pimpinan</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Area / Gudang -->
+        <div class="mu-form-row" id="userAreaRow">
+          <label for="userAreaSelect" class="mu-form-label">
+            Area / Gudang <span class="req-star" id="areaReqStar">*</span>
+          </label>
+          <div class="mu-form-control-wrap">
+            <select id="userAreaSelect" class="mu-form-select">
+              <option value="">Pilih gudang</option>
+              <option value="Gudang Utama">Gudang Utama</option>
+              <option value="Gudang Bahan Baku">Gudang Bahan Baku</option>
+              <option value="Gudang Sparepart">Gudang Sparepart</option>
+            </select>
+            <span class="mu-field-hint" id="areaFieldHint">Wajib diisi untuk role Operator.</span>
+          </div>
+        </div>
+
+        <!-- Password Sementara -->
+        <div class="mu-form-row">
+          <label for="userTempPasswordInput" class="mu-form-label" id="tempPwdLabel">
+            Password Sementara <span class="req-star" id="tempPwdStar">*</span>
+          </label>
+          <div class="mu-form-control-wrap">
+            <div class="mu-pwd-wrap">
+              <input
+                type="password"
+                id="userTempPasswordInput"
+                class="mu-form-input has-eye"
+                placeholder="Minimal 12 karakter kuat"
+                autocomplete="new-password"
+              >
+              <button
+                type="button"
+                class="mu-eye-btn"
+                id="toggleTempPwdBtn"
+                aria-label="Tampilkan password sementara"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <span class="mu-field-hint" id="tempPwdHint">
+              Minimal 12 karakter (huruf besar, huruf kecil, dan angka).
+            </span>
+          </div>
+        </div>
+
+        <!-- Konfirmasi Password -->
+        <div class="mu-form-row">
+          <label for="userConfirmPasswordInput" class="mu-form-label" id="confirmPwdLabel">
+            Konfirmasi Password <span class="req-star" id="confirmPwdStar">*</span>
+          </label>
+          <div class="mu-form-control-wrap">
+            <div class="mu-pwd-wrap">
+              <input
+                type="password"
+                id="userConfirmPasswordInput"
+                class="mu-form-input has-eye"
+                placeholder="Ulangi password sementara"
+                autocomplete="new-password"
+              >
+              <button
+                type="button"
+                class="mu-eye-btn"
+                id="toggleConfirmPwdBtn"
+                aria-label="Tampilkan konfirmasi password"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Toggle -->
+        <div class="mu-form-row mu-status-row">
+          <span class="mu-form-label">Status</span>
+          <div class="mu-form-control-wrap mu-switch-wrap">
+            <label class="mu-switch">
+              <input type="checkbox" id="userStatusToggle" checked>
+              <span class="mu-switch-slider"></span>
+            </label>
+            <span class="mu-switch-text" id="userStatusText">Aktif</span>
+          </div>
+        </div>
+
+        <!-- Footer Buttons -->
+        <div class="mu-modal-footer">
+          <button type="button" class="mu-btn-cancel" id="userModalCancelBtn">Batal</button>
+          <button type="submit" class="mu-btn-submit" id="userModalSubmitBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span id="userModalSubmitText">Simpan Pengguna</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Status Toggle & Delivery Instruction -->
+  <div class="mu-modal-backdrop" id="statusModalBackdrop" aria-hidden="true">
+    <div class="mu-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
+      <div class="mu-modal-header">
+        <h2 class="mu-modal-title" id="statusModalTitle">Konfirmasi Status Pengguna</h2>
+        <button type="button" class="mu-modal-close" id="statusModalCloseBtn" aria-label="Tutup dialog">&times;</button>
+      </div>
+      <div class="mu-confirm-body">
+        <p id="statusModalMessage"></p>
+      </div>
+      <div class="mu-modal-footer">
+        <button type="button" class="mu-btn-cancel" id="statusModalCancelBtn">Batal</button>
+        <button type="button" class="mu-btn-confirm-danger" id="statusModalConfirmBtn">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="api-config.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="realtime-client.js"></script>
+  <script src="account-menu.js"></script>
+  <script src="manage-user.js"></script>
+</body>
+</html>
+

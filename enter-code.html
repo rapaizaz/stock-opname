@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Your Code - PT Aditya Creatives Manufacturing</title>
+  <meta name="description" content="Enter confirmation code for PT Aditya Creatives Manufacturing">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-wrapper">
+    <!-- LEFT PANEL: BRANDING & ARTWORK (Identical component reused from Login & Forgot Password) -->
+    <section class="brand-panel" aria-label="Informasi Perusahaan">
+      <!-- Watermark Background Logo Elements (Matching Figma Reference) -->
+      <div class="watermark-pattern" aria-hidden="true">
+        <!-- Watermark 1: Mid-Left (Tilted logo emblem) -->
+        <img src="logo-watermark.png" alt="" class="wm-logo wm-mid-left">
+
+        <!-- Watermark 2: Top-Right (Rotated logo emblem near cloud divider) -->
+        <img src="logo-watermark.png" alt="" class="wm-logo wm-top-right">
+
+        <!-- Watermark 3: Bottom Center (Large upright logo emblem) -->
+        <img src="logo-watermark.png" alt="" class="wm-logo wm-bottom">
+      </div>
+
+      <!-- Center Branding Card & Description -->
+      <div class="brand-content">
+        <!-- Logo Card (Rounded Squircle) -->
+        <div class="logo-card">
+          <img src="logo.png" alt="Logo PT Aditya Creatives Manufacturing" class="company-logo-img">
+        </div>
+
+        <!-- Typography Heading -->
+        <h1 class="brand-title">PT Aditya Creatives Manufacturial</h1>
+        <p class="brand-subtitle">
+          Integrated Inventory &amp; Stocktaking System for<br>
+          PT Aditya Creatives Manufacturing.
+        </p>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: ENTER YOUR CODE FORM (Direct match to Figma Reference) -->
+    <main class="login-panel">
+      <div class="login-container enter-code-container">
+        
+        <!-- Header Text -->
+        <div class="login-header enter-code-header">
+          <h2 class="login-heading">Enter Your Code</h2>
+          <p class="login-instruction enter-code-instruction">
+            We've sent your confirmation code to your email<br>
+            Please enter the 6-digit code below.<br>
+            <span class="masked-email" id="maskedEmailDisplay">email Anda</span>
+          </p>
+        </div>
+
+        <!-- Form Elements -->
+        <form id="otpForm" class="otp-form" novalidate>
+          
+          <!-- 6 OTP Input Boxes (1 digit each, auto-advance, backspace, paste support) -->
+          <div class="otp-inputs-wrapper" id="otpInputsWrapper" role="group" aria-label="6 digit kode konfirmasi">
+            <input 
+              type="text" 
+              inputmode="numeric" 
+              pattern="[0-9]*" 
+              maxlength="1" 
+              class="otp-input" 
+              data-index="0" 
+              placeholder="-" 
+              autocomplete="one-time-code" 
+              aria-label="Digit 1"
+              autofocus
+            >
+            <input 
+              type="text" 
+              inputmode="numeric" 
+              pattern="[0-9]*" 
+              maxlength="1" 
+              class="otp-input" 
+              data-index="1" 
+              placeholder="-" 
+              autocomplete="off" 
+              aria-label="Digit 2"
+            >
+            <input 
+              type="text" 
+              inputmode="numeric" 
+              pattern="[0-9]*" 
+              maxlength="1" 
+              class="otp-input" 
+              data-index="2" 
+              placeholder="-" 
+              autocomplete="off" 
+              aria-label="Digit 3"
+            >
+            <input 
+              type="text" 
+              inputmode="numeric" 
+              pattern="[0-9]*" 
+              maxlength="1" 
+              class="otp-input" 
+              data-index="3" 
+              placeholder="-" 
+              autocomplete="off" 
+              aria-label="Digit 4"
+            >
+            <input 
+              type="text" 
+              inputmode="numeric" 
+              pattern="[0-9]*" 
+              maxlength="1" 
+              class="otp-input" 
+              data-index="4" 
+              placeholder="-" 
+              autocomplete="off" 
+              aria-label="Digit 5"
+            >
+            <input 
+              type="text" 
+              inputmode="numeric" 
+              pattern="[0-9]*" 
+              maxlength="1" 
+              class="otp-input" 
+              data-index="5" 
+              placeholder="-" 
+              autocomplete="off" 
+              aria-label="Digit 6"
+            >
+          </div>
+
+          <!-- Error Alert Line -->
+          <div class="field-error otp-error-msg" id="otpError" role="alert" aria-live="assertive"></div>
+
+          <!-- Resend Code Row (with 60-second countdown) -->
+          <div class="resend-row">
+            <span class="resend-label">Didn't receive the code?</span>
+            <button type="button" id="resendCodeBtn" class="resend-btn" disabled>
+              <span class="resend-text">Resend Code</span>
+              <span id="countdownDisplay" class="countdown-timer">(00:59)</span>
+              <span class="resend-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Submit Button: Verify (Pill shaped, centered matching Figma) -->
+          <div class="submit-row verify-submit-row">
+            <button type="submit" id="verifyBtn" class="btn-login btn-verify">
+              <span class="btn-text">Verify</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Subtle Back to Login Link -->
+          <div class="back-link-row">
+            <a href="index.html" class="back-to-login-link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+              Kembali ke Login
+            </a>
+          </div>
+
+        </form>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript API Config & OTP Verification Controller -->
+  <script src="api-config.js"></script>
+  <script src="enter-code.js"></script>
+</body>
+</html>
+

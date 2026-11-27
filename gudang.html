@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gudang - PT Aditya Creatives Manufacturing</title>
+  <meta name="description" content="Kelola Data Gudang dan Area/Rak Penyimpanan - PT Aditya Creatives Manufacturing">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Typography: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared Layout & Sidebar Stylesheet -->
+  <link rel="stylesheet" href="dashboard.css">
+
+  <!-- Gudang Page Specific Stylesheet -->
+  <link rel="stylesheet" href="gudang.css">
+  <link rel="stylesheet" href="profile-dropdown.css">
+  <!-- Unified Sidebar Controller (Zero-Flicker & Cross-Page Persistence) -->
+  <script src="sidebar-controller.js"></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       APP MASTER LAYOUT (Unified Fixed Push Sidebar + Sticky Top Navbar)
+       ========================================================================= -->
+  <div class="app-layout" id="appLayout">
+
+    <!-- 1. FIXED PUSH SIDEBAR -->
+    <aside class="sidebar-drawer" id="sidebarDrawer" aria-hidden="true">
+      <div class="sidebar-drawer-inner">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <img src="logo.png" alt="ACM Logo" class="sidebar-logo">
+            <div class="brand-text">
+              <span class="brand-title">PT Aditya Creatives</span>
+              <span class="brand-subtitle">Inventory System</span>
+            </div>
+          </div>
+          <button class="sidebar-close" id="sidebarCloseBtn" aria-label="Tutup Menu" title="Tutup Menu Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Menu Utama">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="stock-opname.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                  <path d="M9 14l2 2 4-4"></path>
+                </svg>
+                Stock Opname
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="data-barang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+               Master Data Barang
+              </a>
+            </li>
+            <li class="nav-item active">
+              <a href="gudang.html" class="nav-link" aria-current="page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Gudang
+              </a>
+            </li>
+            <li class="nav-item" id="navPersetujuanItem" style="display: none;">
+              <a href="persetujuan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                Persetujuan
+                <span class="nav-badge" id="navPersetujuanBadge">3</span>
+              </a>
+            </li>
+            <li class="nav-item" id="navKeuanganItem" style="display: none;">
+              <a href="keuangan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+                Keuangan
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="laporan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Laporan
+              </a>
+            </li>
+            <li class="nav-item" id="navManageUserItem" style="display: none;">
+              <a href="manage-user.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Manage User
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- 2. MAIN WRAPPER -->
+    <div class="main-wrapper" id="mainWrapper">
+
+      <!-- TOP NAVBAR (Existing App Standard) -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn nav-hamburger" id="hamburgerBtn" aria-label="Buka Menu Navigasi" title="Toggle Menu Navigasi">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1.5H21M1 8H21M1 14.5H21" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="navbar-right">
+          <div class="nav-notification-wrapper">
+            <button class="nav-btn nav-bell" id="notificationBtn" aria-label="Notifikasi" title="Notifikasi Sistem">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notification-indicator" aria-hidden="true"></span>
+            </button>
+
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifikasi</h4>
+                <span class="badge-count">1 Baru</span>
+              </div>
+              <ul class="notification-list">
+                <li class="notification-item unread">
+                  <div class="noti-dot"></div>
+                  <div class="noti-text">
+                    <p class="noti-title">Modul manajemen gudang &amp; area aktif</p>
+                    <span class="noti-time">Hari ini</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="user-profile-wrapper">
+            <div class="user-profile" id="userProfileBtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+              <div class="user-avatar" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                  <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                </svg>
+              </div>
+              <div class="user-info">
+                <span class="user-name" id="navUserName">-</span>
+                <span class="user-role" id="navUserRole">-</span>
+              </div>
+              <svg class="user-profile-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <div class="user-dropdown" id="userDropdown" role="menu" aria-label="Menu Akun">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar" id="dropdownUserAvatar" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                  </svg>
+                </div>
+                <div class="dropdown-user-meta">
+                  <p class="user-fullname" id="dropdownUserFullname">-</p>
+                  <p class="user-email" id="dropdownUserEmail">-</p>
+                  <span class="dropdown-role-badge" id="dropdownUserRole">-</span>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="profile.html" class="dropdown-link" id="btnViewProfile" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Profil Saya
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=security" class="dropdown-link" id="btnViewSecurity" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Ubah Password
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=activities" class="dropdown-link" id="btnViewActivities" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Aktivitas Saya
+                  </a>
+                </li>
+              </ul>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu dropdown-menu-footer">
+                <li>
+                  <button type="button" class="dropdown-link logout-btn" id="logoutBtn" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Keluar
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. MAIN GUDANG CONTENT AREA -->
+      <main class="dashboard-main">
+        <div class="dashboard-container">
+
+          <!-- Explicit API Error Banner -->
+          <div class="gudang-error-banner" id="gudangErrorBanner" role="alert" style="display: none;">
+            <div class="gudang-error-banner-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="gudangErrorText">Gagal memuat data gudang dari server.</span>
+            </div>
+            <button type="button" class="btn-retry" id="btnRetryGudang">Coba Lagi</button>
+          </div>
+
+          <!-- Operator Scope / Read-Only Info Banner -->
+          <div class="gudang-scope-banner" id="operatorScopeBanner" style="display: none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span id="operatorScopeText">Menampilkan gudang sesuai area tugas Anda.</span>
+          </div>
+
+          <!-- =================================================================
+               VIEW A: DAFTAR GUDANG
+               ================================================================= -->
+          <section id="warehouseListView" aria-label="Halaman Daftar Gudang">
+
+            <!-- Header Section -->
+            <header class="gudang-header">
+              <h1 class="gudang-title">Gudang</h1>
+              <p class="gudang-desc">Kelola data gudang dan area/rak penyimpanan barang.</p>
+            </header>
+
+            <!-- 4 Summary Stat Cards (Real MySQL Aggregates) -->
+            <section class="stat-grid-4" aria-label="Ringkasan Gudang">
+              <article class="stat-card">
+                <div class="stat-icon-box bg-soft-blue" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                </div>
+                <div class="stat-content">
+                  <span class="stat-label">Total Gudang</span>
+                  <strong class="stat-number" id="statTotalWarehouses">-</strong>
+                  <span class="stat-unit">gudang</span>
+                </div>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-icon-box bg-soft-green" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                </div>
+                <div class="stat-content">
+                  <span class="stat-label">Total Area / Rak</span>
+                  <strong class="stat-number" id="statTotalAreas">-</strong>
+                  <span class="stat-unit">lokasi</span>
+                </div>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-icon-box bg-soft-purple" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                  </svg>
+                </div>
+                <div class="stat-content">
+                  <span class="stat-label">Jenis Barang</span>
+                  <strong class="stat-number" id="statUniqueItems">-</strong>
+                  <span class="stat-unit">jenis barang</span>
+                </div>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-icon-box bg-soft-amber" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                </div>
+                <div class="stat-content">
+                  <span class="stat-label">Area Sudah Dicek</span>
+                  <strong class="stat-number" id="statCheckedAreas">-</strong>
+                  <span class="stat-unit" id="statCheckedAreasUnit">area</span>
+                </div>
+              </article>
+            </section>
+
+            <!-- Warehouse List White Card (Toolbar + Table + Pagination) -->
+            <section class="gudang-card" aria-label="Tabel Daftar Gudang">
+              <div class="gudang-toolbar">
+                <div class="search-input-wrapper">
+                  <span class="search-input-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </span>
+                  <input
+                    type="text"
+                    id="warehouseSearchInput"
+                    class="search-input-field"
+                    placeholder="Cari nama atau kode gudang..."
+                    aria-label="Cari nama atau kode gudang"
+                  >
+                </div>
+
+                <div class="toolbar-right-group">
+                  <select id="warehouseStatusFilter" class="toolbar-filter-select" aria-label="Filter status gudang">
+                    <option value="all" selected>Status: Semua</option>
+                    <option value="active">Status: Aktif</option>
+                    <option value="inactive">Status: Nonaktif</option>
+                  </select>
+
+                  <button type="button" class="btn-primary-add" id="btnTambahGudang" style="display: none;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Tambah Gudang
+                  </button>
+                </div>
+              </div>
+
+              <div class="gudang-table-responsive">
+                <table class="gudang-table" id="warehousesTable">
+                  <thead>
+                    <tr>
+                      <th class="col-no">No</th>
+                      <th class="col-kode">Kode Gudang</th>
+                      <th class="col-nama">Nama Gudang</th>
+                      <th class="col-num">Total Area</th>
+                      <th class="col-num">Jenis Barang</th>
+                      <th class="col-status">Status</th>
+                      <th class="col-aksi">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="warehouseTableBody">
+                    <tr>
+                      <td colspan="7" class="table-state-cell">Memuat data gudang...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="gudang-pagination-footer">
+                <span class="pagination-info" id="warehousePaginationInfo">Menampilkan 0 data</span>
+                <div class="pagination-controls" id="warehousePaginationControls"></div>
+              </div>
+            </section>
+          </section>
+
+          <!-- =================================================================
+               VIEW B: DETAIL GUDANG (AREA/RAK + DAFTAR BARANG TABS)
+               ================================================================= -->
+          <section id="warehouseDetailView" class="is-hidden" aria-label="Halaman Detail Gudang">
+            <div class="detail-topbar">
+              <button type="button" class="btn-back-link" id="btnBackToWarehouses">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Kembali ke Daftar Gudang
+              </button>
+            </div>
+
+            <header class="gudang-detail-header">
+              <div class="detail-title-row">
+                <span class="detail-title-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <h1 class="gudang-title">Detail Gudang</h1>
+                  <p class="gudang-desc">Informasi gudang dan daftar area/rak penyimpanan.</p>
+                </div>
+              </div>
+            </header>
+
+            <!-- Warehouse Metadata Card -->
+            <section class="gudang-info-card" aria-label="Informasi Ringkas Gudang">
+              <div class="info-col-main">
+                <div class="info-name-row">
+                  <h2 class="info-wh-name" id="detailWhName">-</h2>
+                  <span class="status-pill status-pill-active" id="detailWhStatusBadge">Aktif</span>
+                </div>
+                <p class="info-code-line">
+                  Kode: <span class="info-code-highlight" id="detailWhCode">-</span>
+                </p>
+              </div>
+
+              <div class="info-col-metric">
+                <span class="info-metric-label">Total Area / Rak</span>
+                <strong class="info-metric-value" id="detailWhTotalAreas">0</strong>
+              </div>
+
+              <div class="info-col-metric">
+                <span class="info-metric-label">Jenis Barang</span>
+                <strong class="info-metric-value" id="detailWhTotalItems">0</strong>
+              </div>
+
+              <div class="info-col-desc">
+                <span class="info-metric-label">Keterangan</span>
+                <p class="info-desc-value" id="detailWhDescription">-</p>
+              </div>
+            </section>
+
+            <!-- Detail Tabs -->
+            <div class="gudang-tabs" role="tablist" aria-label="Tab Detail Gudang">
+              <button
+                type="button"
+                class="gudang-tab-btn active"
+                id="tabBtnAreas"
+                role="tab"
+                aria-selected="true"
+                aria-controls="tabPanelAreas"
+              >
+                Daftar Area / Rak
+              </button>
+              <button
+                type="button"
+                class="gudang-tab-btn"
+                id="tabBtnItems"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tabPanelItems"
+              >
+                Daftar Barang
+              </button>
+            </div>
+
+            <!-- TAB 1: DAFTAR AREA / RAK -->
+            <section class="gudang-card tab-panel" id="tabPanelAreas" role="tabpanel" aria-labelledby="tabBtnAreas">
+              <div class="gudang-toolbar">
+                <div class="search-input-wrapper">
+                  <span class="search-input-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </span>
+                  <input
+                    type="text"
+                    id="areaSearchInput"
+                    class="search-input-field"
+                    placeholder="Cari kode atau nama area/rak..."
+                    aria-label="Cari kode atau nama area atau rak"
+                  >
+                </div>
+
+                <div class="toolbar-right-group">
+                  <select id="areaStatusFilter" class="toolbar-filter-select" aria-label="Filter status area">
+                    <option value="all" selected>Status: Semua</option>
+                    <option value="active">Status: Aktif</option>
+                    <option value="inactive">Status: Nonaktif</option>
+                  </select>
+
+                  <button type="button" class="btn-primary-add" id="btnTambahArea" style="display: none;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Tambah Area
+                  </button>
+                </div>
+              </div>
+
+              <div class="gudang-table-responsive">
+                <table class="gudang-table" id="areasTable">
+                  <thead>
+                    <tr>
+                      <th class="col-no">No</th>
+                      <th class="col-kode">Kode Area</th>
+                      <th class="col-nama">Nama Area / Rak</th>
+                      <th class="col-num">Jenis Barang</th>
+                      <th class="col-stock">Total Stok</th>
+                      <th class="col-status">Status</th>
+                      <th class="col-aksi">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="areaTableBody">
+                    <tr>
+                      <td colspan="7" class="table-state-cell">Memuat daftar area/rak...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="gudang-pagination-footer">
+                <span class="pagination-info" id="areaPaginationInfo">Menampilkan 0 data</span>
+                <div class="pagination-controls" id="areaPaginationControls"></div>
+              </div>
+            </section>
+
+            <!-- TAB 2: DAFTAR BARANG PER GUDANG -->
+            <section class="gudang-card tab-panel is-hidden" id="tabPanelItems" role="tabpanel" aria-labelledby="tabBtnItems">
+              <div class="gudang-toolbar">
+                <div class="search-input-wrapper">
+                  <span class="search-input-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </span>
+                  <input
+                    type="text"
+                    id="whItemSearchInput"
+                    class="search-input-field"
+                    placeholder="Cari kode barang, nama barang, atau barcode..."
+                    aria-label="Cari barang di gudang"
+                  >
+                </div>
+
+                <div class="toolbar-right-group">
+                  <select id="whItemAreaFilter" class="toolbar-filter-select" aria-label="Filter area barang">
+                    <option value="">Semua Area / Rak</option>
+                  </select>
+                  <select id="whItemStatusFilter" class="toolbar-filter-select" aria-label="Filter status barang">
+                    <option value="active" selected>Barang: Aktif</option>
+                    <option value="all">Barang: Semua</option>
+                    <option value="inactive">Barang: Nonaktif</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="gudang-table-responsive">
+                <table class="gudang-table" id="whItemsTable">
+                  <thead>
+                    <tr>
+                      <th class="col-no">No</th>
+                      <th class="col-kode">Kode Barang</th>
+                      <th class="col-nama">Nama Barang</th>
+                      <th class="col-barcode">Barcode</th>
+                      <th class="col-area">Area/Rak</th>
+                      <th class="col-satuan">Satuan</th>
+                      <th class="col-num">Stok Sistem</th>
+                    </tr>
+                  </thead>
+                  <tbody id="whItemsTableBody">
+                    <tr>
+                      <td colspan="7" class="table-state-cell">Memuat daftar barang di gudang...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="gudang-pagination-footer">
+                <span class="pagination-info" id="whItemsPaginationInfo">Menampilkan 0 data</span>
+                <div class="pagination-controls" id="whItemsPaginationControls"></div>
+              </div>
+            </section>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: TAMBAH / EDIT GUDANG
+       ========================================================================= -->
+  <div class="modal-backdrop" id="warehouseModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="warehouseModalTitle" style="display: none;">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="warehouseModalTitle">Tambah Gudang</h2>
+        <button type="button" class="modal-close-btn" id="warehouseModalCloseBtn" aria-label="Tutup Modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="warehouseForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="warehouseIdInput" value="">
+
+          <div class="form-alert-error" id="warehouseModalError" role="alert" style="display: none;"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputWhCode">Kode Gudang <span class="req">*</span></label>
+            <input type="text" id="inputWhCode" class="form-input" maxlength="50" placeholder="Contoh: GDG-004" autocomplete="off" required>
+            <span class="field-error" id="errorWhCode"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputWhName">Nama Gudang <span class="req">*</span></label>
+            <input type="text" id="inputWhName" class="form-input" maxlength="120" placeholder="Contoh: Gudang Produksi" autocomplete="off" required>
+            <span class="field-error" id="errorWhName"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputWhDesc">Keterangan (Opsional)</label>
+            <textarea id="inputWhDesc" class="form-input form-textarea" rows="3" maxlength="255" placeholder="Deskripsi atau keterangan gudang"></textarea>
+            <span class="field-error" id="errorWhDesc"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputWhStatus">Status</label>
+            <select id="inputWhStatus" class="form-input form-select">
+              <option value="1" selected>Aktif</option>
+              <option value="0">Nonaktif</option>
+            </select>
+            <span class="field-error" id="errorWhStatus"></span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-modal-cancel" id="warehouseCancelBtn">Batal</button>
+          <button type="submit" class="btn-modal-submit" id="warehouseSubmitBtn">Simpan Gudang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: TAMBAH / EDIT AREA / RAK
+       ========================================================================= -->
+  <div class="modal-backdrop" id="areaModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="areaModalTitle" style="display: none;">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h2 class="modal-title" id="areaModalTitle">Tambah Area / Rak</h2>
+        <button type="button" class="modal-close-btn" id="areaModalCloseBtn" aria-label="Tutup Modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="areaForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="areaIdInput" value="">
+
+          <div class="form-alert-error" id="areaModalError" role="alert" style="display: none;"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputAreaWarehouse">Gudang <span class="req">*</span></label>
+            <select id="inputAreaWarehouse" class="form-input form-select" required></select>
+            <span class="field-error" id="errorAreaWarehouse"></span>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="inputAreaCode">Kode Area / Rak <span class="req">*</span></label>
+              <input type="text" id="inputAreaCode" class="form-input" maxlength="50" placeholder="Contoh: A3" autocomplete="off" required>
+              <span class="field-error" id="errorAreaCode"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inputAreaName">Nama Area / Rak <span class="req">*</span></label>
+              <input type="text" id="inputAreaName" class="form-input" maxlength="120" placeholder="Contoh: Rak A3" autocomplete="off" required>
+              <span class="field-error" id="errorAreaName"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputAreaDesc">Keterangan (Opsional)</label>
+            <textarea id="inputAreaDesc" class="form-input form-textarea" rows="3" maxlength="255" placeholder="Contoh: Area penyimpanan chemical"></textarea>
+            <span class="field-error" id="errorAreaDesc"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputAreaStatus">Status</label>
+            <select id="inputAreaStatus" class="form-input form-select">
+              <option value="1" selected>Aktif</option>
+              <option value="0">Nonaktif</option>
+            </select>
+            <span class="field-error" id="errorAreaStatus"></span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-modal-cancel" id="areaCancelBtn">Batal</button>
+          <button type="submit" class="btn-modal-submit" id="areaSubmitBtn">Simpan Area</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: DETAIL AREA / RAK (DAFTAR BARANG DI AREA TERPILIH)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="areaDetailModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="areaDetailModalTitle" style="display: none;">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="areaDetailModalTitle">Detail Area / Rak</h2>
+          <p class="modal-subtitle" id="areaDetailLocationText">-</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="areaDetailCloseBtn" aria-label="Tutup Modal Detail Area">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body modal-detail-body">
+        <div class="area-detail-summary" id="areaDetailSummaryCard">
+          <div class="area-summary-left">
+            <div class="area-summary-title-row">
+              <strong id="areaDetailName">-</strong>
+              <span class="status-pill status-pill-active" id="areaDetailStatus">Aktif</span>
+            </div>
+            <p class="area-summary-desc" id="areaDetailDesc">-</p>
+          </div>
+          <div class="area-summary-metrics">
+            <div class="area-metric-chip">
+              <span class="chip-label">Jenis Barang</span>
+              <strong class="chip-value" id="areaDetailSkuCount">0</strong>
+            </div>
+            <div class="area-metric-chip">
+              <span class="chip-label">Total Stok</span>
+              <strong class="chip-value" id="areaDetailTotalStock">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-alert-error" id="areaDetailError" role="alert" style="display: none;"></div>
+
+        <div class="area-detail-toolbar">
+          <div class="search-input-wrapper">
+            <span class="search-input-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="areaDetailSearchInput"
+              class="search-input-field"
+              placeholder="Cari kode, barcode, atau nama barang..."
+              aria-label="Cari barang di area"
+            >
+          </div>
+
+          <select id="areaDetailStatusFilter" class="toolbar-filter-select" aria-label="Filter status barang area">
+            <option value="active" selected>Barang: Aktif</option>
+            <option value="all">Barang: Semua</option>
+            <option value="inactive">Barang: Nonaktif</option>
+          </select>
+        </div>
+
+        <div class="gudang-table-responsive modal-table-wrap">
+          <table class="gudang-table gudang-table-compact" id="areaDetailItemsTable">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-kode">Kode Barang</th>
+                <th class="col-barcode">Barcode</th>
+                <th class="col-nama">Nama Barang</th>
+                <th class="col-kat">Kategori</th>
+                <th class="col-satuan">Satuan</th>
+                <th class="col-num">Stok Sistem</th>
+                <th class="col-status">Status Barang</th>
+              </tr>
+            </thead>
+            <tbody id="areaDetailTableBody">
+              <tr>
+                <td colspan="8" class="table-state-cell">Memuat barang pada area...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gudang-pagination-footer modal-pagination-footer">
+          <span class="pagination-info" id="areaDetailPaginationInfo">Menampilkan 0 data</span>
+          <div class="pagination-controls" id="areaDetailPaginationControls"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-cancel" id="areaDetailCloseFooterBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="api-config.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="realtime-client.js"></script>
+  <script src="account-menu.js"></script>
+  <script src="gudang.js"></script>
+</body>
+</html>
+

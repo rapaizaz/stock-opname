@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keuangan - PT Aditya Creatives Manufacturing</title>
+  <meta name="description" content="Pratinjau UI/UX Modul Keuangan - PT Aditya Creatives Manufacturing">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Typography: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared & Module Stylesheets -->
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="keuangan.css">
+  <link rel="stylesheet" href="profile-dropdown.css">
+
+  <!-- Unified Sidebar Controller -->
+  <script src="sidebar-controller.js"></script>
+</head>
+<body>
+
+  <div class="app-layout" id="appLayout">
+
+    <!-- 1. FIXED PUSH SIDEBAR -->
+    <aside class="sidebar-drawer" id="sidebarDrawer" aria-hidden="true">
+      <div class="sidebar-drawer-inner">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <img src="logo.png" alt="ACM Logo" class="sidebar-logo">
+            <div class="brand-text">
+              <span class="brand-title">PT Aditya Creatives</span>
+              <span class="brand-subtitle">Inventory System</span>
+            </div>
+          </div>
+          <button class="sidebar-close" id="sidebarCloseBtn" aria-label="Tutup Menu" title="Tutup Menu Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <ul class="nav-list">
+            <!-- 1. Dashboard -->
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+              </a>
+            </li>
+            <!-- 2. Stock Opname -->
+            <li class="nav-item">
+              <a href="stock-opname.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Stock Opname
+              </a>
+            </li>
+            <!-- 3. Master Data Barang -->
+            <li class="nav-item">
+              <a href="data-barang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Master Data Barang
+              </a>
+            </li>
+            <!-- 4. Gudang -->
+            <li class="nav-item">
+              <a href="gudang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Gudang
+              </a>
+            </li>
+            <!-- 5. Persetujuan (Khusus Pimpinan) -->
+            <li class="nav-item" id="navPersetujuanItem" style="display: none;">
+              <a href="persetujuan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                Persetujuan
+                <span class="nav-badge" id="navPersetujuanBadge" style="display: none;">0</span>
+              </a>
+            </li>
+            <!-- 6. Keuangan (Isolated UI/UX Preview) -->
+            <li class="nav-item active" id="navKeuanganItem">
+              <a href="keuangan.html" class="nav-link" aria-current="page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+                Keuangan
+              </a>
+            </li>
+            <!-- 7. Laporan -->
+            <li class="nav-item">
+              <a href="laporan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Laporan
+              </a>
+            </li>
+            <!-- 8. Manage User (Khusus Admin) -->
+            <li class="nav-item" id="navManageUserItem" style="display: none;">
+              <a href="manage-user.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Manage User
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- 2. MAIN WRAPPER -->
+    <div class="main-wrapper" id="mainWrapper">
+
+      <!-- TOP NAVBAR -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn nav-hamburger" id="hamburgerBtn" aria-label="Buka Menu Navigasi" title="Toggle Menu Navigasi">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1.5H21M1 8H21M1 14.5H21" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="navbar-right">
+          <!-- Notification Bell -->
+          <div class="nav-notification-wrapper">
+            <button class="nav-btn nav-bell" id="notificationBtn" aria-label="Notifikasi" title="Notifikasi Sistem">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notification-indicator" aria-hidden="true"></span>
+            </button>
+
+            <!-- Notification Dropdown -->
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifikasi</h4>
+                <span class="badge-count" id="notiBadgeCount">0</span>
+              </div>
+              <ul class="notification-list realtime-notif-list">
+                <li style="padding: 16px 12px; text-align: center; color: #64748B; font-size: 12px;">Memuat notifikasi...</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Profile Badge & Dropdown -->
+          <div class="user-profile-wrapper">
+            <div class="user-profile" id="userProfileBtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+              <div class="user-avatar" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                  <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                </svg>
+              </div>
+              <div class="user-info">
+                <span class="user-name" id="navUserName">-</span>
+                <span class="user-role" id="navUserRole">Pimpinan</span>
+              </div>
+              <svg class="user-profile-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <!-- User Profile Dropdown -->
+            <div class="user-dropdown" id="userDropdown" role="menu" aria-label="Menu Akun">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar" id="dropdownUserAvatar" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                  </svg>
+                </div>
+                <div class="dropdown-user-meta">
+                  <p class="user-fullname" id="dropdownUserFullname">-</p>
+                  <p class="user-email" id="dropdownUserEmail">-</p>
+                  <span class="dropdown-role-badge role-pimpinan" id="dropdownUserRole">Pimpinan</span>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="profile.html" class="dropdown-link" id="btnViewProfile" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Profil Saya
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=security" class="dropdown-link" id="btnViewSecurity" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Ubah Password
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=activities" class="dropdown-link" id="btnViewActivities" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Aktivitas Saya
+                  </a>
+                </li>
+              </ul>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu dropdown-menu-footer">
+                <li>
+                  <button type="button" class="dropdown-link logout-btn" id="logoutBtn" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Keluar
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. MAIN CONTENT -->
+      <main class="dashboard-main">
+        <div class="dashboard-container">
+
+          <!-- Print-only Simulation Banner -->
+          <div class="print-only-banner" id="printOnlyBanner">
+            DATA SIMULASI — Pratinjau Laporan Keuangan PT Aditya Creatives Manufacturing (Bukan Data Keuangan Resmi)
+          </div>
+
+          <!-- Page Header -->
+          <div class="keuangan-header-row">
+            <div>
+              <h1 class="page-title">Keuangan</h1>
+              <p class="page-subtitle">Pantau ringkasan pemasukan dan pengeluaran perusahaan berdasarkan periode.</p>
+            </div>
+            <span class="sim-badge" id="financeSimulationBadge" title="Data yang ditampilkan bersifat simulasi UI/UX">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              Data Simulasi (Pratinjau Read-Only)
+            </span>
+          </div>
+
+          <!-- Period Filter Toolbar -->
+          <section class="keuangan-filter-bar" aria-label="Filter Periode Keuangan">
+            <div class="keuangan-filter-left">
+              <div class="filter-field">
+                <span class="filter-label">Mode Periode</span>
+                <div class="mode-toggle-group" role="group" aria-label="Toggle Bulanan atau Tahunan">
+                  <button type="button" class="mode-toggle-btn is-active" id="btnModeMonthly" data-mode="monthly">Bulanan</button>
+                  <button type="button" class="mode-toggle-btn" id="btnModeYearly" data-mode="yearly">Tahunan</button>
+                </div>
+              </div>
+
+              <div class="filter-field" id="monthFieldWrap">
+                <label for="filterMonth" class="filter-label">Bulan</label>
+                <select id="filterMonth" class="keuangan-select">
+                  <option value="1">Januari</option>
+                  <option value="2">Februari</option>
+                  <option value="3">Maret</option>
+                  <option value="4">April</option>
+                  <option value="5">Mei</option>
+                  <option value="6">Juni</option>
+                  <option value="7">Juli</option>
+                  <option value="8">Agustus</option>
+                  <option value="9">September</option>
+                  <option value="10">Oktober</option>
+                  <option value="11">November</option>
+                  <option value="12">Desember</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="filterYear" class="filter-label">Tahun</label>
+                <select id="filterYear" class="keuangan-select"></select>
+              </div>
+
+              <button type="button" class="btn-reset-period" id="btnResetPeriod" title="Reset ke periode bulan & tahun saat ini">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                </svg>
+                Reset
+              </button>
+            </div>
+
+            <div class="keuangan-filter-right">
+              <button type="button" class="btn-export-excel" id="btnExportFinanceExcel">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Export Excel
+              </button>
+              <button type="button" class="btn-print-report" id="btnPrintFinance">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Cetak
+              </button>
+            </div>
+          </section>
+
+          <!-- 4 Summary Cards -->
+          <section class="keuangan-stat-grid" aria-label="Ringkasan Keuangan">
+            <article class="keuangan-stat-card">
+              <div class="keuangan-stat-icon is-green" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+              </div>
+              <div class="keuangan-stat-body">
+                <span class="keuangan-stat-label">Total Pemasukan</span>
+                <div class="keuangan-stat-value" id="statTotalIncome">Rp 0</div>
+                <span class="keuangan-stat-sim">Data Simulasi</span>
+              </div>
+            </article>
+
+            <article class="keuangan-stat-card">
+              <div class="keuangan-stat-icon is-red" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+                  <polyline points="17 18 23 18 23 12"></polyline>
+                </svg>
+              </div>
+              <div class="keuangan-stat-body">
+                <span class="keuangan-stat-label">Total Pengeluaran</span>
+                <div class="keuangan-stat-value" id="statTotalExpense">Rp 0</div>
+                <span class="keuangan-stat-sim">Data Simulasi</span>
+              </div>
+            </article>
+
+            <article class="keuangan-stat-card">
+              <div class="keuangan-stat-icon is-blue" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+              </div>
+              <div class="keuangan-stat-body">
+                <span class="keuangan-stat-label">Selisih Arus Kas</span>
+                <div class="keuangan-stat-value" id="statCashFlowDiff">Rp 0</div>
+                <span class="keuangan-stat-sim">Pemasukan − Pengeluaran</span>
+              </div>
+            </article>
+
+            <article class="keuangan-stat-card">
+              <div class="keuangan-stat-icon is-orange" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+                  <path d="M8 7h8"></path>
+                  <path d="M8 11h8"></path>
+                  <path d="M8 15h5"></path>
+                </svg>
+              </div>
+              <div class="keuangan-stat-body">
+                <span class="keuangan-stat-label">Total Transaksi</span>
+                <div class="keuangan-stat-value" id="statTotalTx">0</div>
+                <span class="keuangan-stat-sim">Data Simulasi</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Charts Section -->
+          <section class="keuangan-charts-grid">
+            <!-- Main Financial Chart (TradingView Lightweight Charts Area Chart) -->
+            <article class="keuangan-chart-card">
+              <div class="chart-card-head">
+                <div class="chart-head-title-group">
+                  <h2 class="chart-card-title">Grafik Pemasukan &amp; Pengeluaran</h2>
+                  <span class="chart-range-label" id="chartRangeLabel">Data Simulasi</span>
+                </div>
+                <div class="tv-chart-toolbar" role="toolbar" aria-label="Kontrol Grafik Keuangan">
+                  <div class="tv-range-group" role="group" aria-label="Rentang Waktu Grafik">
+                    <button type="button" class="tv-range-btn is-active" data-range="1M">1M</button>
+                    <button type="button" class="tv-range-btn" data-range="3M">3M</button>
+                    <button type="button" class="tv-range-btn" data-range="6M">6M</button>
+                    <button type="button" class="tv-range-btn" data-range="1Y">1Y</button>
+                  </div>
+                  <div class="tv-series-toggles">
+                    <button type="button" class="tv-series-btn is-active" id="toggleIncomeSeries" aria-pressed="true" title="Tampilkan/Sembunyikan Pemasukan">
+                      <span class="legend-dot" style="background:#10B981;"></span>
+                      Pemasukan
+                    </button>
+                    <button type="button" class="tv-series-btn is-active" id="toggleExpenseSeries" aria-pressed="true" title="Tampilkan/Sembunyikan Pengeluaran">
+                      <span class="legend-dot" style="background:#EF4444;"></span>
+                      Pengeluaran
+                    </button>
+                  </div>
+                  <div class="tv-zoom-group" role="group" aria-label="Kontrol Zoom Grafik">
+                    <button type="button" class="tv-icon-btn" id="btnChartZoomIn" title="Perbesar (Zoom In)" aria-label="Perbesar Grafik">+</button>
+                    <button type="button" class="tv-icon-btn" id="btnChartZoomOut" title="Perkecil (Zoom Out)" aria-label="Perkecil Grafik">&minus;</button>
+                    <button type="button" class="tv-icon-btn tv-reset-btn" id="btnChartResetZoom" title="Reset Zoom &amp; Fit Konten" aria-label="Reset Zoom Grafik">Reset</button>
+                  </div>
+                </div>
+              </div>
+              <div class="tv-chart-stage" id="tvChartStage">
+                <div id="financeAreaChart" class="tv-chart-canvas"></div>
+                <div class="tv-chart-tooltip" id="tvChartTooltip" role="status" aria-live="polite"></div>
+                <div class="chart-state-overlay" id="barChartState">Memuat grafik...</div>
+              </div>
+            </article>
+
+            <!-- Secondary Expense Composition Chart -->
+            <article class="keuangan-chart-card">
+              <div class="chart-card-head">
+                <h2 class="chart-card-title">Komposisi Pengeluaran</h2>
+              </div>
+              <div class="doughnut-wrap">
+                <canvas id="expenseDoughnutChart"></canvas>
+                <div class="chart-state-overlay" id="doughnutChartState">Memuat komposisi...</div>
+              </div>
+              <div class="expense-legend-list" id="expenseLegendList"></div>
+              <div class="expense-total-footer">
+                <span>Total Pengeluaran</span>
+                <span id="expenseTotalFooterVal">Rp 0</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Financial Transaction Table -->
+          <section class="keuangan-table-card" aria-label="Riwayat Transaksi">
+            <div class="tx-toolbar">
+              <h2 class="chart-card-title">Riwayat Transaksi</h2>
+              <div class="tx-filters-group">
+                <div class="tx-search-wrap">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="text" id="searchTxInput" class="keuangan-input tx-search-input" placeholder="Cari transaksi..." autocomplete="off">
+                </div>
+                <select id="filterTxType" class="keuangan-select" aria-label="Filter Jenis Transaksi">
+                  <option value="all">Semua Jenis</option>
+                  <option value="income">Pemasukan</option>
+                  <option value="expense">Pengeluaran</option>
+                </select>
+                <select id="filterTxCategory" class="keuangan-select" aria-label="Filter Kategori Transaksi">
+                  <option value="all">Semua Kategori</option>
+                  <option value="Jasa Painting">Jasa Painting</option>
+                  <option value="Material Painting">Material Painting</option>
+                  <option value="Operasional">Operasional</option>
+                  <option value="Peralatan">Peralatan</option>
+                  <option value="Maintenance">Maintenance</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tx-table-wrap">
+              <table class="tx-table">
+                <thead>
+                  <tr>
+                    <th style="width: 52px;">No</th>
+                    <th>Tanggal</th>
+                    <th>Kode Transaksi</th>
+                    <th>Deskripsi</th>
+                    <th>Kategori</th>
+                    <th>Jenis</th>
+                    <th style="text-align: right;">Nominal</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody">
+                  <tr><td colspan="7" style="text-align:center;color:#64748B;padding:24px;">Memuat data transaksi simulasi...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tx-empty-state" id="txEmptyState">
+              <strong style="color:#0F172A;margin-bottom:4px;">Tidak Ada Transaksi Ditemukan</strong>
+              <span style="font-size:13px;">Tidak ada data transaksi simulasi pada periode atau filter yang dipilih.</span>
+            </div>
+
+            <div class="tx-pagination-bar">
+              <span class="tx-pagination-info" id="txPaginationSummary">Menampilkan 0 transaksi</span>
+              <div class="tx-pagination-controls" id="txPaginationControls"></div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/lightweight-charts.standalone.production.js"></script>
+  <script src="api-config.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="realtime-client.js"></script>
+  <script src="account-menu.js"></script>
+  <script src="keuangan.js"></script>
+</body>
+</html>

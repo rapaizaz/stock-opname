@@ -1,0 +1,547 @@
+/* ==========================================================================
+   PT ADITYA CREATIVES MANUFACTURING - LAPORAN STOK OPNAME STYLE
+   Pixel-accurate fidelity to Figma reference screenshot:
+   - Header with title & subtitle
+   - Unified filter bar: Periode, Gudang, Search, Export Excel, Cetak, + Tambahkan
+   - 5 Stat Cards: Total Item, Sesuai, Kurang, Lebih, Total Selisih
+   - Report Table with negative red selisih, positive green, and status badges
+   - Dynamic pagination matching Figma layout
+   ========================================================================== */
+
+/* ==========================================================================
+   1. FILTER TOOLBAR
+   ========================================================================== */
+.laporan-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filter-inputs-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1E293B;
+  letter-spacing: -0.01em;
+}
+
+.input-with-icon, .select-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-icon {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+  color: #64748B;
+}
+
+.filter-control {
+  height: 40px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 0 14px 0 38px;
+  font-size: 13px;
+  font-family: var(--font-family);
+  color: #0F172A;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.filter-control:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
+}
+
+#filterPeriode {
+  width: 205px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-select {
+  width: 175px;
+  padding-left: 14px;
+  padding-right: 32px;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background-color: #FFFFFF;
+  font-weight: 500;
+}
+
+.select-chevron {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  color: #64748B;
+}
+
+#filterSearch {
+  width: 240px;
+}
+
+/* Action Buttons Group */
+.filter-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.btn-action-excel, .btn-action-print, .btn-action-add {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-family);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+/* Export Excel: Green #10B981 */
+.btn-action-excel {
+  background-color: var(--accent-green);
+  color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.25);
+}
+
+.btn-action-excel:hover {
+  background-color: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(16, 185, 129, 0.35);
+}
+
+/* Cetak: Blue #0066FF */
+.btn-action-print {
+  background-color: var(--primary-blue);
+  color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 102, 255, 0.25);
+}
+
+.btn-action-print:hover {
+  background-color: var(--primary-blue-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 102, 255, 0.35);
+}
+
+/* + Tambahkan: Blue #0066FF */
+.btn-action-add {
+  background-color: var(--primary-blue);
+  color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 102, 255, 0.25);
+}
+
+.btn-action-add:hover {
+  background-color: var(--primary-blue-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 102, 255, 0.35);
+}
+
+/* ==========================================================================
+   2. FIVE SUMMARY STAT CARDS (Grid 5 Kolom)
+   ========================================================================== */
+.stat-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-grid-5 .stat-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.stat-grid-5 .stat-card:hover {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.stat-grid-5 .stat-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-grid-5 .stat-icon-box.bg-blue {
+  background-color: var(--primary-blue);
+}
+
+.stat-grid-5 .stat-icon-box.bg-green {
+  background-color: var(--accent-green);
+}
+
+.stat-grid-5 .stat-icon-box.bg-red {
+  background-color: var(--accent-red);
+}
+
+.stat-grid-5 .stat-icon-box.bg-amber {
+  background-color: var(--accent-amber);
+}
+
+.stat-grid-5 .stat-icon-box.bg-gray {
+  background-color: #94A3B8;
+}
+
+.stat-grid-5 .stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-grid-5 .stat-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.stat-grid-5 .stat-number {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-headline);
+  line-height: 1.15;
+}
+
+/* ==========================================================================
+   3. REPORT TABLE CARD & DATA ROWS
+   ========================================================================== */
+.laporan-table-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.laporan-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.laporan-table thead {
+  background-color: #EDF2F7;
+}
+
+.laporan-table th {
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1E293B;
+  border-bottom: 1px solid var(--border-light);
+  white-space: nowrap;
+}
+
+.laporan-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  height: 44px;
+  transition: background-color var(--transition-fast);
+}
+
+.laporan-table tbody tr:last-child {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.laporan-table tbody tr:hover {
+  background-color: #F8FAFC;
+}
+
+.laporan-table td {
+  padding: 10px 14px;
+  color: #334155;
+  vertical-align: middle;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+/* Column Widths & Alignments */
+.th-no, .td-no {
+  width: 44px;
+  text-align: center;
+}
+
+.th-kode, .td-kode {
+  width: 120px;
+  text-align: left;
+  font-weight: 500;
+  color: #1E293B;
+}
+
+.th-nama, .td-nama {
+  width: 220px;
+  text-align: left;
+}
+
+.th-gudang, .td-gudang {
+  width: 170px;
+  text-align: left;
+  color: #475569;
+}
+
+.th-sistem, .td-sistem {
+  width: 110px;
+  text-align: center;
+}
+
+.th-fisik, .td-fisik {
+  width: 110px;
+  text-align: center;
+}
+
+.th-selisih, .td-selisih {
+  width: 90px;
+  text-align: center;
+}
+
+.th-keterangan, .td-keterangan {
+  width: 140px;
+  text-align: center;
+}
+
+/* Selisih Value Styling */
+.val-diff {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.val-diff.diff-negative {
+  color: var(--accent-red); /* Red -2 */
+}
+
+.val-diff.diff-positive {
+  color: var(--accent-green); /* Green 2 */
+}
+
+.val-diff.diff-neutral {
+  color: var(--accent-green); /* Green 0 (matching Figma) */
+}
+
+.val-diff.diff-dash {
+  color: #94A3B8;
+}
+
+/* Keterangan Status Badges */
+.badge-kurang {
+  background-color: #FEE2E2;
+  color: #EF4444;
+}
+
+.badge-lebih {
+  background-color: #FEF3C7;
+  color: #D97706;
+}
+
+.badge-uninspected {
+  background-color: #F1F5F9;
+  color: #64748B;
+}
+
+.badge-sesuai {
+  background-color: #D1FAE5;
+  color: #059669;
+}
+
+/* Empty State */
+.table-empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  color: #64748B;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   4. PAGINATION
+   ========================================================================== */
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background-color: #FFFFFF;
+}
+
+.pagination-info {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  background-color: #FFFFFF;
+  color: #1E293B;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: var(--font-family);
+}
+
+.page-btn:hover:not(:disabled) {
+  background-color: #F1F5F9;
+  border-color: #CBD5E1;
+}
+
+.page-btn.active {
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: #FFFFFF;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 32px;
+  color: #94A3B8;
+  font-size: 13px;
+  user-select: none;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE BREAKPOINTS (Laporan Page)
+   ========================================================================== */
+@media (max-width: 1280px) {
+  .stat-grid-5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .laporan-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .filter-inputs-group {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .filter-actions-group {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .stat-grid-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stat-grid-5 {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-field, #filterPeriode, #filterGudang, #filterSearch {
+    width: 100% !important;
+  }
+
+  .btn-action-excel, .btn-action-print, .btn-action-add {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pagination-container {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   6. PRINT MEDIA STYLING (@media print)
+   ========================================================================== */
+@media print {
+  .navbar, 
+  .sidebar-drawer, 
+  .sidebar-overlay, 
+  .laporan-filter-bar, 
+  .pagination-container,
+  .toast-container,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+  }
+
+  .main-wrapper {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .dashboard-container {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .laporan-table-card {
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+  }
+
+  .laporan-table th, .laporan-table td {
+    border: 1px solid #CBD5E1 !important;
+  }
+}
+

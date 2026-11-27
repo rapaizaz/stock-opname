@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persetujuan Stock Opname — O-Stock ACM</title>
+
+  <!-- Typography: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared Layout & Navbar Stylesheet -->
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="profile-dropdown.css">
+
+  <!-- Page Specific Stylesheet -->
+  <link rel="stylesheet" href="persetujuan.css">
+  <!-- Unified Sidebar Controller (Zero-Flicker & Cross-Page Persistence) -->
+  <script src="sidebar-controller.js"></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       APP MASTER LAYOUT (Unified Fixed Push Sidebar + Sticky Top Navbar)
+       ========================================================================= -->
+  <div class="app-layout" id="appLayout">
+
+    <!-- 1. FIXED PUSH SIDEBAR -->
+    <aside class="sidebar-drawer" id="sidebarDrawer" aria-hidden="true">
+      <div class="sidebar-drawer-inner">
+        <!-- Sidebar Header: Logo, Title, and Close Button -->
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <img src="logo.png" alt="ACM Logo" class="sidebar-logo">
+            <div class="brand-text">
+              <span class="brand-title">PT Aditya Creatives</span>
+              <span class="brand-subtitle">Inventory System</span>
+            </div>
+          </div>
+          <button class="sidebar-close" id="sidebarCloseBtn" aria-label="Tutup Menu" title="Tutup Menu Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sidebar Navigation Menu Items -->
+        <nav class="sidebar-nav">
+          <ul class="nav-list">
+            <!-- 1. Dashboard -->
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+              </a>
+            </li>
+            <!-- 2. Stock Opname -->
+            <li class="nav-item">
+              <a href="stock-opname.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Stock Opname
+              </a>
+            </li>
+            <!-- 3. Data Barang -->
+            <li class="nav-item">
+              <a href="data-barang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Master Data Barang
+              </a>
+            </li>
+            <!-- 4. Gudang -->
+            <li class="nav-item">
+              <a href="gudang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Gudang
+              </a>
+            </li>
+            <!-- 5. Persetujuan (Khusus Pimpinan) -->
+            <li class="nav-item active" id="navPersetujuanItem">
+              <a href="persetujuan.html" class="nav-link" aria-current="page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                Persetujuan
+                <span class="nav-badge" id="persetujuanSidebarBadge" style="display: none;">0</span>
+              </a>
+            </li>
+            <li class="nav-item" id="navKeuanganItem" style="display: none;">
+              <a href="keuangan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+                Keuangan
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="laporan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Laporan
+              </a>
+            </li>
+            <li class="nav-item" id="navManageUserItem" style="display: none;">
+              <a href="manage-user.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Manage User
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile-Only Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- 2. MAIN WRAPPER -->
+    <div class="main-wrapper" id="mainWrapper">
+
+      <!-- TOP NAVBAR -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn nav-hamburger" id="hamburgerBtn" aria-label="Buka Menu Navigasi" title="Toggle Menu Navigasi">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1.5H21M1 8H21M1 14.5H21" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="navbar-right">
+          <!-- Notification Bell -->
+          <div class="nav-notification-wrapper">
+            <button class="nav-btn nav-bell" id="notificationBtn" aria-label="Notifikasi" title="Notifikasi Sistem">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notification-indicator" aria-hidden="true"></span>
+            </button>
+
+            <!-- Notification Dropdown -->
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifikasi</h4>
+                <span class="badge-count" id="notiBadgeCount">3 Baru</span>
+              </div>
+              <ul class="notification-list">
+                <li class="notification-item unread">
+                  <div class="noti-dot"></div>
+                  <div class="noti-text">
+                    <p class="noti-title">Stock Opname November menunggu persetujuan</p>
+                    <span class="noti-time">Hari ini, 10:30 WIB</span>
+                  </div>
+                </li>
+                <li class="notification-item unread">
+                  <div class="noti-dot"></div>
+                  <div class="noti-text">
+                    <p class="noti-title">Stock Opname Mingguan Bahan Baku diajukan</p>
+                    <span class="noti-time">Kemarin, 16:45 WIB</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Profile Badge & Dropdown -->
+          <div class="user-profile-wrapper">
+            <div class="user-profile" id="userProfileBtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+              <div class="user-avatar" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                  <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                </svg>
+              </div>
+              <div class="user-info">
+                <span class="user-name" id="navUserName">Pimpinan ACM</span>
+                <span class="user-role" id="navUserRole">Pimpinan</span>
+              </div>
+              <svg class="user-profile-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <div class="user-dropdown" id="userDropdown" role="menu" aria-label="Menu Akun">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar" id="dropdownUserAvatar" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                  </svg>
+                </div>
+                <div class="dropdown-user-meta">
+                  <p class="user-fullname" id="dropdownUserFullname">Pimpinan ACM</p>
+                  <p class="user-email" id="dropdownUserEmail">pimpinan@adityacreatives.co.id</p>
+                  <span class="dropdown-role-badge role-pimpinan" id="dropdownUserRole">Pimpinan</span>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="profile.html" class="dropdown-link" id="btnViewProfile" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Profil Saya
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=security" class="dropdown-link" id="btnViewSecurity" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Ubah Password
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=activities" class="dropdown-link" id="btnViewActivities" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Aktivitas Saya
+                  </a>
+                </li>
+              </ul>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu dropdown-menu-footer">
+                <li>
+                  <button type="button" class="dropdown-link logout-btn" id="logoutBtn" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Keluar
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. MAIN DASHBOARD CONTENT AREA -->
+      <main class="dashboard-main">
+        <div class="dashboard-container">
+
+          <!-- Global Feedback Alert Banner -->
+          <div class="approval-alert-banner" id="approvalAlertBanner" role="status" style="display: none;">
+            <span class="alert-icon" id="approvalAlertIcon"></span>
+            <span class="alert-message" id="approvalAlertMessage"></span>
+          </div>
+
+          <!-- =================================================================
+               VIEW 1: LIST PERSETUJUAN (DAFTAR KEGIATAN STOCK OPNAME)
+               ================================================================= -->
+          <section class="approval-view-section" id="approvalListView">
+
+            <!-- Page Header -->
+            <div class="approval-page-header">
+              <h1 class="approval-page-title">Persetujuan Stock Opname</h1>
+              <p class="approval-page-subtitle">Tinjau dan putuskan hasil pengecekan stok oleh operator.</p>
+            </div>
+
+            <!-- Summary Cards (3 cards) -->
+            <div class="approval-summary-grid">
+              <!-- Card 1: Menunggu Persetujuan -->
+              <div class="summary-card-approval card-pending">
+                <div class="summary-card-icon icon-pending" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div class="summary-card-body">
+                  <span class="summary-card-label">Menunggu Persetujuan</span>
+                  <div class="summary-card-number" id="countPending">0</div>
+                  <span class="summary-card-sublabel">Kegiatan</span>
+                </div>
+              </div>
+
+              <!-- Card 2: Disetujui -->
+              <div class="summary-card-approval card-approved">
+                <div class="summary-card-icon icon-approved" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <div class="summary-card-body">
+                  <span class="summary-card-label">Disetujui</span>
+                  <div class="summary-card-number" id="countApproved">0</div>
+                  <span class="summary-card-sublabel">Kegiatan</span>
+                </div>
+              </div>
+
+              <!-- Card 3: Ditolak -->
+              <div class="summary-card-approval card-rejected">
+                <div class="summary-card-icon icon-rejected" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </div>
+                <div class="summary-card-body">
+                  <span class="summary-card-label">Ditolak</span>
+                  <div class="summary-card-number" id="countRejected">0</div>
+                  <span class="summary-card-sublabel">Kegiatan</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Toolbar: Search & Filter -->
+            <div class="approval-toolbar">
+              <div class="approval-search-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="searchApprovalInput" class="approval-search-input" placeholder="Cari kegiatan, gudang, atau operator..." autocomplete="off">
+              </div>
+
+              <div class="approval-filter-wrap">
+                <div class="approval-select-wrap">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="filter-icon" aria-hidden="true">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                  </svg>
+                  <select id="filterApprovalStatus" class="approval-select" aria-label="Filter status persetujuan">
+                    <option value="all">Semua Status</option>
+                    <option value="pending">Menunggu Persetujuan</option>
+                    <option value="approved">Disetujui</option>
+                    <option value="rejected">Ditolak</option>
+                  </select>
+                </div>
+
+                <button type="button" class="btn-filter-icon" id="btnFilterToggle" title="Reset filter" aria-label="Reset filter pencarian">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Approval Table Card -->
+            <div class="approval-table-card">
+              <div class="approval-table-wrap">
+                <table class="approval-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;">No</th>
+                      <th>Nama Kegiatan</th>
+                      <th>Gudang</th>
+                      <th>Tanggal</th>
+                      <th>Operator</th>
+                      <th>Status</th>
+                      <th style="text-align: right; width: 100px;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="approvalTableBody">
+                    <!-- Populated dynamically via persetujuan.js -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Empty State -->
+              <div class="approval-empty-state" id="approvalEmptyState" style="display: none;">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <h4>Tidak Ada Kegiatan Ditemukan</h4>
+                <p>Tidak ada kegiatan stock opname yang sesuai dengan filter pencarian Anda.</p>
+                <button type="button" class="btn-secondary-approval" id="btnResetEmptyFilter">Reset Filter</button>
+              </div>
+
+              <!-- Pagination Footer -->
+              <div class="approval-pagination-bar" id="approvalPaginationBar">
+                <span class="pagination-info" id="paginationSummary">Memuat data...</span>
+                <div class="pagination-controls" id="paginationControls"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               VIEW 2: DETAIL PERSETUJUAN (DETAIL REVIEW & DECISION VIEW)
+               ================================================================= -->
+          <section class="approval-view-section" id="approvalDetailView" style="display: none;">
+
+            <!-- Back Navigation Button -->
+            <div class="detail-nav-back">
+              <button type="button" class="btn-back-approval" id="btnBackToList">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Kembali
+              </button>
+            </div>
+
+            <!-- Detail Header -->
+            <div class="detail-header-card">
+              <div class="detail-header-info">
+                <h1 class="detail-page-title">Detail Persetujuan Stock Opname</h1>
+                <p class="detail-page-subtitle">
+                  <span id="detailSubActivity">Stock Opname November</span>
+                  <span class="sep-dot">•</span>
+                  <span id="detailSubWarehouse">Gudang Utama</span>
+                </p>
+              </div>
+              <div class="detail-header-status">
+                <span class="status-pill status-pending" id="detailStatusBadge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="badge-icon">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span class="badge-text">Menunggu Persetujuan</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Two Overview Cards Grid -->
+            <div class="detail-overview-grid">
+
+              <!-- Left Card: Informasi Kegiatan -->
+              <div class="detail-card info-card">
+                <h3 class="detail-card-title">Informasi Kegiatan</h3>
+                <div class="info-list">
+                  <div class="info-item">
+                    <span class="info-key">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                      </svg>
+                      Nama Kegiatan
+                    </span>
+                    <span class="info-colon">:</span>
+                    <span class="info-val font-semibold" id="infoNamaKegiatan">Stock Opname November</span>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="info-key">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                      </svg>
+                      Gudang
+                    </span>
+                    <span class="info-colon">:</span>
+                    <span class="info-val" id="infoGudang">Gudang Utama</span>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="info-key">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                      Tanggal
+                    </span>
+                    <span class="info-colon">:</span>
+                    <span class="info-val" id="infoTanggal">10/11/2026</span>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="info-key">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                      </svg>
+                      Operator
+                    </span>
+                    <span class="info-colon">:</span>
+                    <span class="info-val" id="infoOperator">Rizki Pratama</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Card: Ringkasan Hasil -->
+              <div class="detail-card summary-result-card">
+                <h3 class="detail-card-title">Ringkasan Hasil</h3>
+                <div class="detail-metrics-row">
+                  <div class="metric-box box-examined">
+                    <div class="metric-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2.2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                      </svg>
+                    </div>
+                    <div class="metric-number" id="detailStatTotal">120</div>
+                    <span class="metric-label">Barang Diperiksa</span>
+                  </div>
+
+                  <div class="metric-box box-matched">
+                    <div class="metric-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                    <div class="metric-number" id="detailStatMatch">108</div>
+                    <span class="metric-label">Stok Sesuai</span>
+                  </div>
+
+                  <div class="metric-box box-diff">
+                    <div class="metric-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                      </svg>
+                    </div>
+                    <div class="metric-number" id="detailStatDiff">12</div>
+                    <span class="metric-label">Barang Selisih</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detail Tabs Bar -->
+            <div class="detail-tabs-bar" role="tablist" aria-label="Bagian Rincian Stock Opname">
+              <button type="button" class="detail-tab-btn is-active" id="tabBtnItems" data-tab="items" role="tab" aria-selected="true" aria-controls="tabPanelItems">
+                Rincian Barang
+              </button>
+              <button type="button" class="detail-tab-btn" id="tabBtnNotes" data-tab="notes" role="tab" aria-selected="false" aria-controls="tabPanelNotes">
+                Catatan Operator
+              </button>
+            </div>
+
+            <!-- Tab Panel 1: Rincian Barang Table -->
+            <div class="detail-tab-panel is-active" id="tabPanelItems" role="tabpanel" aria-labelledby="tabBtnItems">
+              <div class="detail-items-card">
+                <div class="detail-table-wrap">
+                  <table class="detail-items-table">
+                    <thead>
+                      <tr>
+                        <th style="width: 50px;">No</th>
+                        <th>Kode Barang</th>
+                        <th>Nama Barang</th>
+                        <th>Area/Rak</th>
+                        <th style="text-align: right;">Stok Sistem</th>
+                        <th style="text-align: right;">Stok Fisik</th>
+                        <th style="text-align: center; width: 100px;">Selisih</th>
+                      </tr>
+                    </thead>
+                    <tbody id="detailItemsTableBody">
+                      <!-- Populated dynamically via persetujuan.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Panel 2: Catatan Operator -->
+            <div class="detail-tab-panel" id="tabPanelNotes" role="tabpanel" aria-labelledby="tabBtnNotes" style="display: none;">
+              <div class="detail-notes-card">
+                <div class="notes-header">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <h4>Catatan dari Operator Pelaksana</h4>
+                </div>
+                <div class="notes-body" id="detailOperatorNotesBox">
+                  <p id="detailOperatorNotesText">Tidak ada catatan yang dimasukkan oleh operator.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Approval & Decision Area -->
+            <!-- Sub-section A: Active Decision Form (visible for 'Menunggu Persetujuan') -->
+            <div class="detail-decision-card" id="decisionActionSection">
+              <div class="decision-form-header">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <label for="decisionNoteInput" class="decision-form-label">
+                  Catatan Persetujuan <span class="text-optional">(Opsional untuk persetujuan, wajib jika menolak)</span>
+                </label>
+              </div>
+
+              <div class="decision-form-row">
+                <div class="decision-input-wrap">
+                  <input type="text" id="decisionNoteInput" class="decision-input" placeholder="Tambahkan catatan atau arahan..." autocomplete="off">
+                </div>
+
+                <div class="decision-buttons-wrap">
+                  <button type="button" class="btn-decision-reject" id="btnTriggerReject">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    Tolak
+                  </button>
+
+                  <button type="button" class="btn-decision-approve" id="btnTriggerApprove">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    Setujui Hasil
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-section B: Read-Only Decision Card (visible for 'Disetujui' or 'Ditolak') -->
+            <div class="detail-decision-readonly" id="decisionReadOnlyCard" style="display: none;">
+              <div class="readonly-decision-icon" id="readonlyDecisionIcon" aria-hidden="true"></div>
+              <div class="readonly-decision-content">
+                <h4 class="readonly-decision-title" id="readonlyDecisionTitle">Hasil Telah Disetujui</h4>
+                <p class="readonly-decision-meta" id="readonlyDecisionMeta">Diputuskan oleh Pimpinan pada 10/11/2026, 14:30 WIB</p>
+                <div class="readonly-decision-notes-box" id="readonlyDecisionNotesBox">
+                  <span class="notes-quote-label">Catatan Keputusan:</span>
+                  <span id="readonlyDecisionNotesText">-</span>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: KONFIRMASI PERSETUJUAN (APPROVE MODAL)
+       ========================================================================= -->
+  <div class="approval-modal-overlay" id="approveModal" aria-hidden="true" role="dialog" aria-labelledby="approveModalTitle">
+    <div class="approval-modal-card">
+      <div class="approval-modal-header header-approve">
+        <div class="modal-header-icon icon-approve" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h3 class="approval-modal-title" id="approveModalTitle">Konfirmasi Persetujuan</h3>
+          <p class="approval-modal-subtitle">Putuskan persetujuan hasil stock opname.</p>
+        </div>
+      </div>
+
+      <div class="approval-modal-body">
+        <p class="modal-prompt-text">
+          Apakah Anda yakin ingin <strong>menyetujui</strong> hasil stock opname untuk kegiatan:
+        </p>
+        <div class="modal-target-box">
+          <strong id="modalApproveActivityName">Stock Opname November</strong>
+          <span class="modal-target-sub" id="modalApproveWarehouseName">Gudang Utama</span>
+        </div>
+
+        <div class="modal-note-preview" id="modalApproveNotePreview" style="display: none;">
+          <span class="preview-label">Catatan yang akan disertakan:</span>
+          <p class="preview-text" id="modalApproveNoteText"></p>
+        </div>
+
+        <div class="modal-demo-notice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Pemberitahuan: Pembaruan stok sistem dan penyesuaian inventory akan berlaku secara otomatis saat integrasi backend persetujuan diaktifkan.</span>
+        </div>
+      </div>
+
+      <div class="approval-modal-footer">
+        <button type="button" class="btn-modal-cancel" id="btnCancelApprove">Batal</button>
+        <button type="button" class="btn-modal-confirm-approve" id="btnConfirmApprove">Ya, Setujui Hasil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: KONFIRMASI PENOLAKAN (REJECT MODAL)
+       ========================================================================= -->
+  <div class="approval-modal-overlay" id="rejectModal" aria-hidden="true" role="dialog" aria-labelledby="rejectModalTitle">
+    <div class="approval-modal-card">
+      <div class="approval-modal-header header-reject">
+        <div class="modal-header-icon icon-reject" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </div>
+        <div>
+          <h3 class="approval-modal-title" id="rejectModalTitle">Konfirmasi Penolakan</h3>
+          <p class="approval-modal-subtitle">Tolak hasil pengecekan dan minta perbaikan fisik.</p>
+        </div>
+      </div>
+
+      <div class="approval-modal-body">
+        <p class="modal-prompt-text">
+          Anda akan <strong>menolak</strong> hasil stock opname untuk kegiatan:
+        </p>
+        <div class="modal-target-box">
+          <strong id="modalRejectActivityName">Stock Opname November</strong>
+          <span class="modal-target-sub" id="modalRejectWarehouseName">Gudang Utama</span>
+        </div>
+
+        <div class="modal-form-group">
+          <label for="rejectReasonTextarea" class="modal-label">
+            Alasan Penolakan <span class="text-danger">*</span>
+          </label>
+          <textarea id="rejectReasonTextarea" class="modal-textarea" rows="3" placeholder="Jelaskan alasan penolakan agar operator dapat melakukan pengecekan ulang..."></textarea>
+          <span class="modal-field-error" id="rejectReasonError" style="display: none;">Alasan penolakan wajib diisi.</span>
+        </div>
+      </div>
+
+      <div class="approval-modal-footer">
+        <button type="button" class="btn-modal-cancel" id="btnCancelReject">Batal</button>
+        <button type="button" class="btn-modal-confirm-reject" id="btnConfirmReject">Tolak Hasil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Central API Configuration, Unified Account Menu, and Page Logic -->
+  <script src="api-config.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="realtime-client.js"></script>
+  <script src="account-menu.js"></script>
+  <script src="persetujuan.js"></script>
+</body>
+</html>

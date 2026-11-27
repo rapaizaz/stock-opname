@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Opname - PT Aditya Creatives Manufacturing</title>
+  <meta name="description" content="Kelola dan pantau kegiatan pemeriksaan stok barang di setiap gudang - PT Aditya Creatives Manufacturing">
+  <link rel="icon" type="image/png" href="logo.png">
+  
+  <!-- Typography: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="profile-dropdown.css">
+  
+  <!-- Stock Opname Specific Stylesheet -->
+  <link rel="stylesheet" href="stock-opname.css">
+  <!-- Unified Sidebar Controller (Zero-Flicker & Cross-Page Persistence) -->
+  <script src="sidebar-controller.js"></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       APP MASTER LAYOUT (Unified Push & Fixed Sidebar Architecture)
+       ========================================================================= -->
+  <div class="app-layout" id="appLayout">
+
+    <!-- =======================================================================
+         1. FIXED PUSH SIDEBAR (Pinned to Left Viewport, 100dvh)
+         ======================================================================= -->
+    <aside class="sidebar-drawer" id="sidebarDrawer" aria-hidden="true">
+      <div class="sidebar-drawer-inner">
+        <!-- Sidebar Header: Logo, Title, and Close Button -->
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <img src="logo.png" alt="ACM Logo" class="sidebar-logo">
+            <div class="brand-text">
+              <span class="brand-title">PT Aditya Creatives</span>
+              <span class="brand-subtitle">Inventory System</span>
+            </div>
+          </div>
+          <button class="sidebar-close" id="sidebarCloseBtn" aria-label="Tutup Menu" title="Tutup Menu Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sidebar Navigation Menu Items (Standard 7-Menu Order) -->
+        <nav class="sidebar-nav">
+          <ul class="nav-list">
+            <!-- 1. Dashboard -->
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+              </a>
+            </li>
+
+            <!-- 2. Stock Opname (Active) -->
+            <li class="nav-item active">
+              <a href="stock-opname.html" class="nav-link" aria-current="page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Stock Opname
+              </a>
+            </li>
+
+            <!-- 3. Data Barang -->
+            <li class="nav-item">
+              <a href="data-barang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Master Data Barang
+              </a>
+            </li>
+
+            <!-- 4. Gudang -->
+            <li class="nav-item">
+              <a href="gudang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Gudang
+              </a>
+            </li>
+
+            <!-- 5. Persetujuan (Khusus Pimpinan, Default Hidden) -->
+            <li class="nav-item" id="navPersetujuanItem" style="display: none;">
+              <a href="persetujuan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                Persetujuan
+                <span class="nav-badge" id="navPersetujuanBadge">3</span>
+              </a>
+            </li>
+
+            <!-- 6. Laporan -->
+            <li class="nav-item" id="navKeuanganItem" style="display: none;">
+              <a href="keuangan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+                Keuangan
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="laporan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Laporan
+              </a>
+            </li>
+
+            <!-- 7. Manage User (Khusus Admin, Default Hidden) -->
+            <li class="nav-item" id="navManageUserItem" style="display: none;">
+              <a href="manage-user.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Manage User
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile-Only Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- =======================================================================
+         2. MAIN WRAPPER (Navbar + Stock Opname Main Content)
+         ======================================================================= -->
+    <div class="main-wrapper" id="mainWrapper">
+
+      <!-- TOP NAVBAR -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <button class="nav-btn nav-hamburger" id="hamburgerBtn" aria-label="Buka Menu Navigasi" title="Toggle Menu Navigasi">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1.5H21M1 8H21M1 14.5H21" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="navbar-right">
+          <!-- Notification Bell -->
+          <div class="nav-notification-wrapper">
+            <button class="nav-btn nav-bell" id="notificationBtn" aria-label="Notifikasi" title="Notifikasi Sistem">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notification-indicator" aria-hidden="true"></span>
+            </button>
+
+            <!-- Notification Dropdown -->
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifikasi</h4>
+                <span class="badge-count">1 Baru</span>
+              </div>
+              <ul class="notification-list">
+                <li class="notification-item unread">
+                  <div class="noti-dot"></div>
+                  <div class="noti-text">
+                    <p class="noti-title">Stock Opname November sedang menunggu persetujuan</p>
+                    <span class="noti-time">Hari ini, 10:15 WIB</span>
+                  </div>
+                </li>
+                <li class="notification-item">
+                  <div class="noti-dot read"></div>
+                  <div class="noti-text">
+                    <p class="noti-title">Stok fisik Cat Primer telah diperiksa</p>
+                    <span class="noti-time">Kemarin, 16:30 WIB</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Profile Badge & Dropdown -->
+          <div class="user-profile-wrapper">
+            <div class="user-profile" id="userProfileBtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+              <div class="user-avatar" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                  <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                </svg>
+              </div>
+              <div class="user-info">
+                <span class="user-name" id="navUserName">Rizki Pratama</span>
+                <span class="user-role" id="navUserRole">Operator</span>
+              </div>
+              <svg class="user-profile-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <!-- User Profile Dropdown -->
+            <div class="user-dropdown" id="userDropdown" role="menu" aria-label="Menu Akun">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar" id="dropdownUserAvatar" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                  </svg>
+                </div>
+                <div class="dropdown-user-meta">
+                  <p class="user-fullname" id="dropdownUserFullname">Rizki Pratama</p>
+                  <p class="user-email" id="dropdownUserEmail">rizky@perusahaan.com</p>
+                  <span class="dropdown-role-badge" id="dropdownUserRole">Operator</span>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="profile.html" class="dropdown-link" id="btnViewProfile" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Profil Saya
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=security" class="dropdown-link" id="btnViewSecurity" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Ubah Password
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=activities" class="dropdown-link" id="btnViewActivities" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Aktivitas Saya
+                  </a>
+                </li>
+              </ul>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu dropdown-menu-footer">
+                <li>
+                  <button type="button" class="dropdown-link logout-btn" id="logoutBtn" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Keluar
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =======================================================================
+           3. MAIN CONTENT: STOCK OPNAME LIST & SUMMARY
+           ======================================================================= -->
+      <main class="dashboard-main">
+        <div class="dashboard-container">
+
+          <!-- Page Header: Title, Description, and + Buat Kegiatan Button -->
+          <section class="opname-main-header" aria-label="Header Stock Opname">
+            <div class="header-text-group">
+              <h1 class="page-main-title">Stock Opname</h1>
+              <p class="page-main-desc">Kelola dan pantau kegiatan pemeriksaan stok barang di setiap gudang.</p>
+            </div>
+
+            <!-- + Buat Kegiatan Button (Special operator permission) -->
+            <div class="header-action-group">
+              <button type="button" class="btn-create-opname" id="btnOpenCreateModal" style="display: none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Buat Kegiatan</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Four Summary Cards Grid -->
+          <section class="opname-summary-grid" aria-label="Ringkasan Status Kegiatan Stock Opname">
+            <!-- Card 1: Total Kegiatan -->
+            <div class="summary-card card-total">
+              <div class="summary-icon icon-blue" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="summary-body">
+                <span class="summary-title">Total Kegiatan</span>
+                <div class="summary-number-row">
+                  <span class="summary-number" id="statTotalKegiatan">17</span>
+                </div>
+                <span class="summary-subtext">Seluruh kegiatan</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Berjalan -->
+            <div class="summary-card card-running">
+              <div class="summary-icon icon-amber" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </div>
+              <div class="summary-body">
+                <span class="summary-title">Berjalan</span>
+                <div class="summary-number-row">
+                  <span class="summary-number" id="statBerjalan">2</span>
+                </div>
+                <span class="summary-subtext">Kegiatan sedang dilakukan</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Menunggu Persetujuan -->
+            <div class="summary-card card-pending">
+              <div class="summary-icon icon-purple" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="summary-body">
+                <span class="summary-title">Menunggu Persetujuan</span>
+                <div class="summary-number-row">
+                  <span class="summary-number" id="statMenunggu">3</span>
+                </div>
+                <span class="summary-subtext">Menunggu keputusan pimpinan</span>
+              </div>
+            </div>
+
+            <!-- Card 4: Selesai -->
+            <div class="summary-card card-completed">
+              <div class="summary-icon icon-green" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="summary-body">
+                <span class="summary-title">Selesai</span>
+                <div class="summary-number-row">
+                  <span class="summary-number" id="statSelesai">12</span>
+                </div>
+                <span class="summary-subtext">Kegiatan telah disetujui</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Filter Toolbar: Search, Warehouse, Status, Period, Refresh -->
+          <section class="opname-filter-bar" aria-label="Filter dan Pencarian Kegiatan">
+            <!-- Search by Activity Name -->
+            <div class="filter-search-box">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="searchActivityInput" placeholder="Cari nama kegiatan..." class="filter-input-search" aria-label="Cari nama kegiatan">
+            </div>
+
+            <!-- Filters Group -->
+            <div class="filter-controls-group">
+              <!-- Filter: Gudang -->
+              <div class="filter-select-wrap">
+                <svg class="select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <select id="filterWarehouse" class="opname-select" aria-label="Filter berdasarkan Gudang">
+                  <option value="">Semua Gudang</option>
+                  <!-- Populated dynamically via JS -->
+                </select>
+              </div>
+
+              <!-- Filter: Status -->
+              <div class="filter-select-wrap">
+                <svg class="select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                  <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                </svg>
+                <select id="filterStatus" class="opname-select" aria-label="Filter berdasarkan Status">
+                  <option value="">Semua Status</option>
+                  <option value="berjalan">Berjalan</option>
+                  <option value="menunggu">Menunggu</option>
+                  <option value="selesai">Selesai</option>
+                </select>
+              </div>
+
+              <!-- Filter: Periode -->
+              <div class="filter-select-wrap">
+                <svg class="select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <select id="filterPeriod" class="opname-select" aria-label="Filter berdasarkan Periode">
+                  <option value="">Semua Periode</option>
+                  <!-- Populated dynamically via JS -->
+                </select>
+              </div>
+
+              <!-- Reset / Refresh Button -->
+              <button type="button" class="btn-refresh-icon" id="btnRefresh" title="Refresh dan Reset Filter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Table Card: 8 Columns -->
+          <section class="opname-table-card" aria-label="Daftar Kegiatan Stock Opname">
+            <div class="table-responsive">
+              <table class="opname-main-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">No</th>
+                    <th>Nama Kegiatan</th>
+                    <th>Gudang</th>
+                    <th>Area / Rak</th>
+                    <th>Tanggal</th>
+                    <th>PIC Operator</th>
+                    <th style="text-align: center;">Status</th>
+                    <th style="text-align: right; width: 140px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="opnameListTableBody">
+                  <!-- Populated dynamically via stock-opname.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="list-empty-state" id="listEmptyState" style="display: none;">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <h4>Tidak Ada Kegiatan Ditemukan</h4>
+              <p>Tidak ada kegiatan stock opname yang sesuai dengan filter atau kata kunci pencarian Anda.</p>
+              <button type="button" class="btn-reset-list" id="btnResetList">Reset Filter</button>
+            </div>
+
+            <!-- Pagination Bar -->
+            <div class="opname-pagination-bar" id="opnamePaginationBar">
+              <span class="pagination-info" id="paginationSummary">Menampilkan 1 – 5 dari 17 kegiatan</span>
+              <div class="pagination-controls" id="paginationControls">
+                <!-- Generated dynamically -->
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. MODAL: BUAT KEGIATAN STOCK OPNAME (KHUSUS OPERATOR)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modalCreateOpname" role="dialog" aria-modal="true" aria-labelledby="modalCreateTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalCreateTitle">Buat Kegiatan Stock Opname</h3>
+        <button type="button" class="modal-close-btn" id="modalCreateCloseBtn" aria-label="Tutup Dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="createOpnameForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="createTitle" class="form-label">Nama Kegiatan <span class="required-star">*</span></label>
+            <input type="text" id="createTitle" class="form-control" placeholder="Contoh: Stock Opname Desember 2026" required minlength="3">
+          </div>
+
+          <div class="form-group mt-3">
+            <label for="createWarehouse" class="form-label">Gudang Target <span class="required-star">*</span></label>
+            <select id="createWarehouse" class="form-control" required>
+              <option value="">Pilih Gudang Target...</option>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="form-group mt-3" id="groupCreateArea">
+            <label for="createAreaSelect" class="form-label">Area / Rak Target <span class="required-star">*</span></label>
+            <select id="createAreaSelect" class="form-control">
+              <option value="all">Seluruh Area / Rak pada Gudang Ini</option>
+              <option value="custom">Pilih Area / Rak Tertentu...</option>
+            </select>
+            <div id="createAreaCheckboxes" class="area-checkboxes-container mt-2" style="display: none; max-height: 120px; overflow-y: auto; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; background: #F8FAFC;"></div>
+          </div>
+
+          <div class="form-group mt-3">
+            <label for="createPicOperator" class="form-label">PIC Operator <span class="required-star">*</span></label>
+            <select id="createPicOperator" class="form-control" required>
+              <option value="">Pilih Petugas PIC Operator...</option>
+              <!-- Populated dynamically from /api/opname/operators -->
+            </select>
+          </div>
+
+          <div class="form-group mt-3">
+            <label class="form-label">Anggota Tim Operator (Opsional)</label>
+            <div id="createTeamCheckboxes" class="team-checkboxes-container" style="max-height: 100px; overflow-y: auto; padding: 8px; border: 1px solid #CBD5E1; border-radius: 6px; background: #F8FAFC;">
+              <span class="text-muted" style="font-size: 12px;">Pilih gudang terlebih dahulu untuk memuat daftar operator...</span>
+            </div>
+          </div>
+
+          <div class="form-row mt-3">
+            <div class="form-group flex-1">
+              <label for="createPeriod" class="form-label">Periode (Opsional)</label>
+              <input type="text" id="createPeriod" class="form-control" placeholder="Contoh: Desember 2026">
+            </div>
+
+            <div class="form-group flex-1">
+              <label for="createDate" class="form-label">Tanggal Pelaksanaan <span class="required-star">*</span></label>
+              <input type="date" id="createDate" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group mt-3">
+            <label for="createNotes" class="form-label">Catatan Kegiatan (Opsional)</label>
+            <textarea id="createNotes" class="form-control" rows="2" placeholder="Catatan atau instruksi khusus pelaksanaan opname..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="modalCreateCancelBtn">Batal</button>
+          <button type="submit" class="btn-primary" id="btnSubmitCreateOpname">Buat Kegiatan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- JavaScript Controllers -->
+  <script src="api-config.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="realtime-client.js"></script>
+  <script src="account-menu.js"></script>
+  <script src="stock-opname.js"></script>
+</body>
+</html>

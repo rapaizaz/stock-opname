@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Stock Opname - PT Aditya Creatives Manufacturing</title>
+  <meta name="description" content="Dashboard Aplikasi Stock Opname - PT Aditya Creatives Manufacturing">
+  <link rel="icon" type="image/png" href="logo.png">
+  
+  <!-- Typography: Plus Jakarta Sans (matching Figma design) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Dashboard Stylesheet -->
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="profile-dropdown.css">
+  <!-- Unified Sidebar Controller (Zero-Flicker & Cross-Page Persistence) -->
+  <script src="sidebar-controller.js"></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       APP LAYOUT (Push Sidebar Architecture)
+       Flex container uniting Push Sidebar and Main Content Wrapper
+       ========================================================================= -->
+  <div class="app-layout" id="appLayout">
+
+    <!-- =======================================================================
+         1. PUSH SIDEBAR (Collapsible & Pushes Main Content on Desktop)
+         ======================================================================= -->
+    <aside class="sidebar-drawer" id="sidebarDrawer" aria-hidden="true">
+      <div class="sidebar-drawer-inner">
+        <!-- Sidebar Header: Logo, Title, and Close Button -->
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <img src="logo.png" alt="ACM Logo" class="sidebar-logo">
+            <div class="brand-text">
+              <span class="brand-title">PT Aditya Creatives</span>
+              <span class="brand-subtitle">Inventory System</span>
+            </div>
+          </div>
+          <button class="sidebar-close" id="sidebarCloseBtn" aria-label="Tutup Menu" title="Tutup Menu Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sidebar Navigation Menu Items -->
+        <nav class="sidebar-nav">
+          <ul class="nav-list">
+            <li class="nav-item active">
+              <a href="dashboard.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="stock-opname.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Stock Opname
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="data-barang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Master Data Barang
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="gudang.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Gudang
+              </a>
+            </li>
+            <li class="nav-item" id="navPersetujuanItem" style="display: none;">
+              <a href="persetujuan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                Persetujuan
+                <span class="nav-badge" id="navPersetujuanBadge">3</span>
+              </a>
+            </li>
+            <li class="nav-item" id="navKeuanganItem" style="display: none;">
+              <a href="keuangan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                </svg>
+                Keuangan
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="laporan.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Laporan
+              </a>
+            </li>
+            <li class="nav-item" id="navManageUserItem" style="display: none;">
+              <a href="manage-user.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Manage User
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile-Only Overlay (strictly inactive on desktop) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- =======================================================================
+         2. MAIN WRAPPER (Navbar + Dashboard Content, pushes right smoothly)
+         ======================================================================= -->
+    <div class="main-wrapper" id="mainWrapper">
+
+      <!-- TOP NAVBAR -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <!-- Hamburger Menu Button -->
+          <button class="nav-btn nav-hamburger" id="hamburgerBtn" aria-label="Buka Menu Navigasi" title="Toggle Menu Navigasi">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1.5H21M1 8H21M1 14.5H21" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="navbar-right">
+          <!-- Notification Bell -->
+          <div class="nav-notification-wrapper">
+            <button class="nav-btn nav-bell" id="notificationBtn" aria-label="Notifikasi" title="Notifikasi Sistem">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notification-indicator" aria-hidden="true"></span>
+            </button>
+
+            <!-- Notification Dropdown -->
+            <div class="notification-dropdown" id="notificationDropdown">
+              <div class="notification-header">
+                <h4>Notifikasi</h4>
+                <span class="badge-count">1 Baru</span>
+              </div>
+              <ul class="notification-list">
+                <li class="notification-item unread">
+                  <div class="noti-dot"></div>
+                  <div class="noti-text">
+                    <p class="noti-title">Stock Opname Oktober sedang berjalan</p>
+                    <span class="noti-time">Hari ini, 10:15 WIB</span>
+                  </div>
+                </li>
+                <li class="notification-item">
+                  <div class="noti-dot read"></div>
+                  <div class="noti-text">
+                    <p class="noti-title">Stock Opname September selesai diverifikasi</p>
+                    <span class="noti-time">28 Sep 2026</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Profile Badge & Dropdown -->
+          <div class="user-profile-wrapper">
+            <div class="user-profile" id="userProfileBtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+              <!-- Circular Navy Avatar with White Silhouette -->
+              <div class="user-avatar" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                  <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                </svg>
+              </div>
+              <!-- User Info Text -->
+              <div class="user-info">
+                <span class="user-name" id="navUserName">Haffiz Putra</span>
+                <span class="user-role" id="navUserRole">Admin</span>
+              </div>
+              <svg class="user-profile-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <!-- User Profile Dropdown -->
+            <div class="user-dropdown" id="userDropdown" role="menu" aria-label="Menu Akun">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar" id="dropdownUserAvatar" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <path d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12zm0 2.25c-3.007 0-9 1.508-9 4.5V21h18v-2.25c0-2.992-5.993-4.5-9-4.5z"/>
+                  </svg>
+                </div>
+                <div class="dropdown-user-meta">
+                  <p class="user-fullname" id="dropdownUserFullname">Haffiz Putra</p>
+                  <p class="user-email" id="dropdownUserEmail">admin@adityacreatives.co.id</p>
+                  <span class="dropdown-role-badge" id="dropdownUserRole">Admin</span>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="profile.html" class="dropdown-link" id="btnViewProfile" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Profil Saya
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=security" class="dropdown-link" id="btnViewSecurity" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Ubah Password
+                  </a>
+                </li>
+                <li>
+                  <a href="profile.html?tab=activities" class="dropdown-link" id="btnViewActivities" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Aktivitas Saya
+                  </a>
+                </li>
+              </ul>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu dropdown-menu-footer">
+                <li>
+                  <button type="button" class="dropdown-link logout-btn" id="logoutBtn" role="menuitem">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Keluar
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =======================================================================
+           3. MAIN DASHBOARD CONTENT
+           ======================================================================= -->
+      <main class="dashboard-main">
+        <div class="dashboard-container">
+
+          <!-- Header Section: Greeting & Subtitle -->
+          <section class="welcome-header">
+            <h1 class="welcome-title">Selamat Datang, <span id="headerUserName">Haffiz Putra</span></h1>
+            <p class="welcome-subtitle">Kelola stock barang dengan mudah dan akurat.</p>
+          </section>
+
+          <!-- Stat Cards: 4 Equal Grid Cards -->
+          <section class="stat-grid" aria-label="Ringkasan Statistik Stok">
+            
+            <!-- Card 1: Total Barang (Blue Icon, Box Wireframe) -->
+            <div class="stat-card">
+              <div class="stat-icon-box bg-blue" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Total Barang</span>
+                <div class="stat-value-group">
+                  <span class="stat-number" id="statTotalBarang">1.248</span>
+                  <span class="stat-unit">item</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Stok Sesuai (Green Icon, Checkmark) -->
+            <div class="stat-card">
+              <div class="stat-icon-box bg-green" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Stok Sesuai</span>
+                <div class="stat-value-group">
+                  <span class="stat-number" id="statStokSesuai">1.120</span>
+                  <span class="stat-unit">item</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Stok Selisih (Red Icon, Alert Triangle) -->
+            <div class="stat-card">
+              <div class="stat-icon-box bg-red" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Stok Selisih</span>
+                <div class="stat-value-group">
+                  <span class="stat-number" id="statStokSelisih">85</span>
+                  <span class="stat-unit">item</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Proses Opname (Amber Icon, Clock) -->
+            <div class="stat-card">
+              <div class="stat-icon-box bg-amber" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-label">Proses Opname</span>
+                <div class="stat-value-group">
+                  <span class="stat-number" id="statProsesOpname">3</span>
+                  <span class="stat-unit">kegiatan</span>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- Two-Column Grid: Doughnut Chart (Left) & Activity Table (Right) -->
+          <section class="main-grid">
+
+            <!-- LEFT COLUMN: Grafik Hasil Stok Opname Card -->
+            <article class="dashboard-card chart-card">
+              <h2 class="card-title">Grafik Hasil Stok Opname</h2>
+              
+              <div class="chart-body">
+                <!-- Vector Doughnut Chart (Exact proportions & colors matching Figma) -->
+                <div class="donut-chart-container">
+                  <svg class="donut-svg" viewBox="0 0 220 220" width="220" height="220" aria-label="Donut Chart Hasil Stok Opname">
+                    <!-- Base Rotated Group (-90deg so 0 begins at 12 o'clock) -->
+                    <g transform="rotate(-90 110 110)">
+                      
+                      <!-- Green Segment: Sesuai (90% = 324 deg, circumference approx 452.39 at r=72) -->
+                      <circle cx="110" cy="110" r="72"
+                              fill="none"
+                              stroke="#10B981"
+                              stroke-width="26"
+                              stroke-dasharray="407.15 452.39"
+                              stroke-dashoffset="0"
+                              class="donut-segment segment-green" />
+
+                      <!-- Amber Segment: Lebih (4% = 14.4 deg) -->
+                      <circle cx="110" cy="110" r="72"
+                              fill="none"
+                              stroke="#F59E0B"
+                              stroke-width="26"
+                              stroke-dasharray="18.10 452.39"
+                              stroke-dashoffset="-407.15"
+                              class="donut-segment segment-amber" />
+
+                      <!-- Red Segment: Kurang (6% = 21.6 deg) -->
+                      <circle cx="110" cy="110" r="72"
+                              fill="none"
+                              stroke="#EF4444"
+                              stroke-width="26"
+                              stroke-dasharray="27.14 452.39"
+                              stroke-dashoffset="-425.25"
+                              class="donut-segment segment-red" />
+                      
+                      <!-- White Radial Slice Dividers (crisp cut matching Figma) -->
+                      <line x1="110" y1="56" x2="110" y2="24" stroke="#FFFFFF" stroke-width="2.5" />
+                      <line x1="110" y1="110" x2="40" y2="60" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="0 56 32 100" />
+                      <line x1="110" y1="110" x2="60" y2="40" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="0 56 32 100" />
+                    </g>
+
+                    <!-- Center Text Cutout (Value & Label) -->
+                    <g class="donut-center-text">
+                      <text x="110" y="105" text-anchor="middle" class="donut-value">1.248</text>
+                      <text x="110" y="125" text-anchor="middle" class="donut-label">Total Barang</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Legend (Right of Donut) -->
+                <div class="chart-legend" aria-label="Keterangan Grafik">
+                  <div class="legend-row">
+                    <span class="legend-indicator legend-green" aria-hidden="true"></span>
+                    <span class="legend-name">Sesuai</span>
+                    <span class="legend-stat">1.120 (90%)</span>
+                  </div>
+                  <div class="legend-row">
+                    <span class="legend-indicator legend-amber" aria-hidden="true"></span>
+                    <span class="legend-name">Lebih</span>
+                    <span class="legend-stat">45 (4%)</span>
+                  </div>
+                  <div class="legend-row">
+                    <span class="legend-indicator legend-red" aria-hidden="true"></span>
+                    <span class="legend-name">Kurang</span>
+                    <span class="legend-stat">83 (6%)</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- RIGHT COLUMN: Aktivitas Stok Opname Terbaru Card -->
+            <article class="dashboard-card table-card">
+              <div class="table-card-header">
+                <h2 class="card-title">Aktivitas Stok Opname Terbaru</h2>
+                <button class="btn btn-primary" id="btnCreateOpname" type="button">
+                  <span class="plus-icon">+</span> Buat Stok Opname
+                </button>
+              </div>
+
+              <!-- Table Container (Horizontal Scroll for Responsive) -->
+              <div class="table-responsive">
+                <table class="opname-table">
+                  <thead>
+                    <tr>
+                      <th class="th-no">No</th>
+                      <th class="th-tanggal">Tanggal</th>
+                      <th class="th-kegiatan">Nama Kegiatan</th>
+                      <th class="th-gudang">Gudang</th>
+                      <th class="th-status">Status</th>
+                      <th class="th-aksi">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Row 1 -->
+                    <tr>
+                      <td class="td-no">1</td>
+                      <td class="td-tanggal">10-10-2026</td>
+                      <td class="td-kegiatan">Stock Opname Oktober</td>
+                      <td class="td-gudang">Gudang Utama</td>
+                      <td class="td-status"><span class="badge badge-berjalan">Berjalan</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="1" data-title="Stock Opname Oktober">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 2 -->
+                    <tr>
+                      <td class="td-no">2</td>
+                      <td class="td-tanggal">28-09-2026</td>
+                      <td class="td-kegiatan">Stock Opname September</td>
+                      <td class="td-gudang">Gudang Bahan Baku</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="2" data-title="Stock Opname September">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 3 -->
+                    <tr>
+                      <td class="td-no">3</td>
+                      <td class="td-tanggal">15-09-2025</td>
+                      <td class="td-kegiatan">Stock Opname Mingguan</td>
+                      <td class="td-gudang">Gudang Sparepart</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="3" data-title="Stock Opname Mingguan">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 4 -->
+                    <tr>
+                      <td class="td-no">4</td>
+                      <td class="td-tanggal">01-09-2025</td>
+                      <td class="td-kegiatan">Stock Opname Agustus</td>
+                      <td class="td-gudang">Gudang Utama</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="4" data-title="Stock Opname Agustus">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 5 -->
+                    <tr>
+                      <td class="td-no">5</td>
+                      <td class="td-tanggal">20-08-2025</td>
+                      <td class="td-kegiatan">Stock Opname Bulanan</td>
+                      <td class="td-gudang">Gudang Bahan Baku</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="5" data-title="Stock Opname Bulanan">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 6 -->
+                    <tr>
+                      <td class="td-no">6</td>
+                      <td class="td-tanggal">20-08-2025</td>
+                      <td class="td-kegiatan">Stock Opname Bulanan</td>
+                      <td class="td-gudang">Gudang Bahan Baku</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="6" data-title="Stock Opname Bulanan">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 7 -->
+                    <tr>
+                      <td class="td-no">7</td>
+                      <td class="td-tanggal">20-08-2025</td>
+                      <td class="td-kegiatan">Stock Opname Bulanan</td>
+                      <td class="td-gudang">Gudang Bahan Baku</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="7" data-title="Stock Opname Bulanan">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 8 -->
+                    <tr>
+                      <td class="td-no">8</td>
+                      <td class="td-tanggal">20-08-2025</td>
+                      <td class="td-kegiatan">Stock Opname Bulanan</td>
+                      <td class="td-gudang">Gudang Bahan Baku</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="8" data-title="Stock Opname Bulanan">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 9 -->
+                    <tr>
+                      <td class="td-no">9</td>
+                      <td class="td-tanggal">20-08-2025</td>
+                      <td class="td-kegiatan">Stock Opname Bulanan</td>
+                      <td class="td-gudang">Gudang Bahan Baku</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="9" data-title="Stock Opname Bulanan">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 10 -->
+                    <tr>
+                      <td class="td-no">10</td>
+                      <td class="td-tanggal">20-08-2025</td>
+                      <td class="td-kegiatan">Stock Opname Bulanan</td>
+                      <td class="td-gudang">Gudang Bahan Baku</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="10" data-title="Stock Opname Bulanan">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 11 -->
+                    <tr>
+                      <td class="td-no">11</td>
+                      <td class="td-tanggal">20-08-2025</td>
+                      <td class="td-kegiatan">Stock Opname Bulanan</td>
+                      <td class="td-gudang">Gudang Bahan Baku</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="11" data-title="Stock Opname Bulanan">Lihat</button></td>
+                    </tr>
+
+                    <!-- Row 12 -->
+                    <tr>
+                      <td class="td-no">12</td>
+                      <td class="td-tanggal">20-08-2025</td>
+                      <td class="td-kegiatan">Stock Opname Bulanan</td>
+                      <td class="td-gudang">Gudang Bahan Baku</td>
+                      <td class="td-status"><span class="badge badge-selesai">Selesai</span></td>
+                      <td class="td-aksi"><button type="button" class="btn-action" data-row="12" data-title="Stock Opname Bulanan">Lihat</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+          </section>
+
+        </div>
+      </main>
+
+    </div><!-- /#mainWrapper -->
+
+  </div><!-- /#appLayout -->
+
+  <!-- =========================================================================
+       4. MODAL DIALOG (For "+ Buat Stok Opname" and "Lihat" actions)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Detail Stok Opname</h3>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Tutup dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <p>Konten rincian data...</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="modalOkBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Dashboard Controller Script -->
+  <script src="api-config.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="realtime-client.js"></script>
+  <script src="account-menu.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

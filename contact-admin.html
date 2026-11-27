@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Your Administrator - PT Aditya Creatives Manufacturing</title>
+  <meta name="description" content="Contact your system administrator for PT Aditya Creatives Manufacturing">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-wrapper">
+    <!-- LEFT PANEL: BRANDING & ARTWORK (Reusing identical brand components) -->
+    <section class="brand-panel" aria-label="Informasi Perusahaan">
+      <!-- Watermark Background Logo Elements -->
+      <div class="watermark-pattern" aria-hidden="true">
+        <!-- Watermark 1: Mid-Left -->
+        <img src="logo-watermark.png" alt="" class="wm-logo wm-mid-left">
+
+        <!-- Watermark 2: Top-Right -->
+        <img src="logo-watermark.png" alt="" class="wm-logo wm-top-right">
+
+        <!-- Watermark 3: Bottom Center -->
+        <img src="logo-watermark.png" alt="" class="wm-logo wm-bottom">
+      </div>
+
+      <!-- Center Branding Card & Description -->
+      <div class="brand-content">
+        <!-- Logo Card (Rounded Squircle) -->
+        <div class="logo-card">
+          <img src="logo.png" alt="Logo PT Aditya Creatives Manufacturing" class="company-logo-img">
+        </div>
+
+        <!-- Typography Heading -->
+        <h1 class="brand-title">PT Aditya Creatives Manufacturing</h1>
+        <p class="brand-subtitle">
+          Integrated Inventory &amp; Stocktaking System for<br>
+          PT Aditya Creatives Manufacturing.
+        </p>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: CONTACT YOUR ADMINISTRATOR FORM (Exact match to Figma Reference) -->
+    <main class="login-panel">
+      <div class="login-container contact-container">
+        
+        <!-- Top Illustration: Envelope with info badge and subtle cloud background -->
+        <div class="contact-illustration" aria-hidden="true">
+          <svg class="contact-illustration-svg" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft organic background cloud blob -->
+            <path d="M42,68 C35,52 46,36 64,34 C70,22 86,16 100,20 C114,14 132,18 138,30 C154,28 168,40 166,56 C176,68 172,86 158,94 C148,102 124,102 110,98 C96,104 68,106 52,94 C38,88 36,76 42,68 Z" fill="#E8F8F9" />
+            
+            <!-- Sparks at top-left -->
+            <line x1="48" y1="26" x2="55" y2="34" stroke="#00BEBE" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="42" y1="46" x2="52" y2="46" stroke="#00BEBE" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="56" y1="16" x2="60" y2="26" stroke="#00BEBE" stroke-width="2.6" stroke-linecap="round"/>
+
+            <!-- Envelope Body -->
+            <rect x="66" y="44" width="76" height="52" rx="7" fill="#FFFFFF" stroke="#00BEBE" stroke-width="2.6"/>
+
+            <!-- Flap Fold -->
+            <path d="M68,46 L98,69 C101.5,71.5 106.5,71.5 110,69 L140,46" stroke="#00BEBE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Bottom Flap / Diagonal lines -->
+            <path d="M68,94 L90,73" stroke="#00BEBE" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M140,94 L118,73" stroke="#00BEBE" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Circular Info Badge (i) with white cutout border -->
+            <circle cx="140" cy="42" r="15" fill="#FFFFFF"/>
+            <circle cx="140" cy="42" r="13" fill="#00BEBE"/>
+            <!-- Letter 'i' -->
+            <circle cx="140" cy="36.5" r="1.6" fill="#FFFFFF"/>
+            <rect x="138.6" y="40.5" width="2.8" height="7.2" rx="1.4" fill="#FFFFFF"/>
+          </svg>
+        </div>
+
+        <!-- Header Text -->
+        <div class="contact-header">
+          <h2 class="contact-heading">Contact Your Administrator</h2>
+          <p class="contact-desc">
+            Need help? Please contact your administrator<br>
+            for further assistance.
+          </p>
+        </div>
+
+        <!-- Form Elements -->
+        <form id="contactAdminForm" class="contact-form" novalidate>
+          
+          <!-- Your Name Input -->
+          <div class="form-group" id="nameGroup">
+            <label for="nameInput" class="input-label-top">Your Name</label>
+            <div class="input-wrapper box-input-wrapper">
+              <span class="input-icon-left" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <input 
+                type="text" 
+                id="nameInput" 
+                name="name" 
+                class="form-input" 
+                placeholder="Enter your name" 
+                autocomplete="name"
+                required
+              >
+            </div>
+            <span class="field-error" id="nameError"></span>
+          </div>
+
+          <!-- Your Email Input -->
+          <div class="form-group" id="emailGroup">
+            <label for="emailInput" class="input-label-top">Your Email</label>
+            <div class="input-wrapper box-input-wrapper">
+              <span class="input-icon-left" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <input 
+                type="email" 
+                id="emailInput" 
+                name="email" 
+                class="form-input" 
+                placeholder="Enter your email" 
+                autocomplete="email"
+                required
+              >
+            </div>
+            <span class="field-error" id="emailError"></span>
+          </div>
+
+          <!-- Message Textarea -->
+          <div class="form-group" id="messageGroup">
+            <label for="messageInput" class="input-label-top">Message</label>
+            <div class="box-textarea-wrapper">
+              <span class="input-icon-left" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  <circle cx="9" cy="10" r="1" fill="currentColor"></circle>
+                  <circle cx="12" cy="10" r="1" fill="currentColor"></circle>
+                  <circle cx="15" cy="10" r="1" fill="currentColor"></circle>
+                </svg>
+              </span>
+              <textarea 
+                id="messageInput" 
+                name="message" 
+                class="form-textarea" 
+                placeholder="Describe your issue..." 
+                rows="3"
+                required
+              ></textarea>
+            </div>
+            <span class="field-error" id="messageError"></span>
+          </div>
+
+          <!-- Submit Button: Send Message (Centered Pill Shape matching Figma, no bottom links) -->
+          <div class="submit-row" style="margin-top: 28px; margin-bottom: 0;">
+            <button type="submit" id="sendMessageBtn" class="btn-login btn-send-message">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Frontend Logic for Contact Form & Validation -->
+  <script src="contact-admin.js"></script>
+</body>
+</html>
+

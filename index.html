@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - PT Aditya Creatives Manufacturing</title>
+  <meta name="description" content="Integrated Inventory & Stocktaking System for PT Aditya Creatives Manufacturing">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-wrapper">
+    <!-- LEFT PANEL: BRANDING & ARTWORK -->
+    <section class="brand-panel" aria-label="Informasi Perusahaan">
+      <!-- Watermark Background Logo Elements (Matching Figma Reference) -->
+      <div class="watermark-pattern" aria-hidden="true">
+        <!-- Watermark 1: Mid-Left (Tilted logo emblem) -->
+        <img src="logo-watermark.png" alt="" class="wm-logo wm-mid-left">
+
+        <!-- Watermark 2: Top-Right (Rotated logo emblem near cloud divider) -->
+        <img src="logo-watermark.png" alt="" class="wm-logo wm-top-right">
+
+        <!-- Watermark 3: Bottom Center (Large upright logo emblem) -->
+        <img src="logo-watermark.png" alt="" class="wm-logo wm-bottom">
+      </div>
+
+      <!-- Center Branding Card & Description -->
+      <div class="brand-content">
+        <!-- Logo Card (Rounded Squircle) -->
+        <div class="logo-card">
+          <img src="logo.png" alt="Logo PT Aditya Creatives Manufacturing" class="company-logo-img">
+        </div>
+
+        <!-- Typography Heading -->
+        <h1 class="brand-title">PT Aditya Creatives Manufacturial</h1>
+        <p class="brand-subtitle">
+          Integrated Inventory &amp; Stocktaking System for<br>
+          PT Aditya Creatives Manufacturing.
+        </p>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: LOGIN FORM -->
+    <main class="login-panel">
+      <div class="login-container">
+        
+        <!-- Header Text -->
+        <div class="login-header">
+          <span class="welcome-badge">Welcome Back</span>
+          <h2 class="login-heading">Sign in to your account</h2>
+          <p class="login-instruction">Enter your details to continue.</p>
+        </div>
+
+        <!-- Form Elements -->
+        <form id="loginForm" class="login-form" novalidate>
+          
+          <!-- Username / Email Input -->
+          <div class="form-group">
+            <label for="usernameInput" class="input-label-top">Email Adress</label>
+            <div class="input-wrapper box-input-wrapper">
+              <span class="input-icon-left" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <input 
+                type="text" 
+                id="usernameInput" 
+                name="username" 
+                class="form-input" 
+                placeholder="Enter your email" 
+                autocomplete="username"
+                required
+              >
+            </div>
+            <span class="field-error" id="usernameError"></span>
+          </div>
+
+          <!-- Password Input -->
+          <div class="form-group">
+            <label for="passwordInput" class="input-label-top">Password</label>
+            <div class="input-wrapper box-input-wrapper">
+              <span class="input-icon-left" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input 
+                type="password" 
+                id="passwordInput" 
+                name="password" 
+                class="form-input" 
+                placeholder="Enter your password" 
+                autocomplete="current-password"
+                required
+              >
+              
+              <!-- Password Toggle Button -->
+              <button 
+                type="button" 
+                id="togglePasswordBtn" 
+                class="password-toggle-btn" 
+                aria-label="Tampilkan atau sembunyikan kata sandi"
+                tabindex="-1"
+              >
+                <!-- Eye Icon (Closed / Open Toggle) -->
+                <svg id="eyeIcon" class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="eye-open" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle class="eye-open" cx="12" cy="12" r="3"></circle>
+                  <path class="eye-slash" d="M1 1l22 22" style="display: none;"></path>
+                </svg>
+              </button>
+            </div>
+            <span class="field-error" id="passwordError"></span>
+          </div>
+
+          <!-- Options Row: Remember Me & Forgot Password -->
+          <div class="form-options-row">
+            <label class="remember-checkbox-label">
+              <input type="checkbox" id="rememberMeCheckbox" name="remember" class="remember-checkbox">
+              <span class="checkbox-custom" aria-hidden="true"></span>
+              <span class="checkbox-text">Remember me</span>
+            </label>
+            <a href="forgot-password.html" id="forgotPasswordLink" class="forgot-password-link">Forgot Password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="submit-row">
+            <button type="submit" id="submitLoginBtn" class="btn-login">
+              <span class="btn-text">Login</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Or Continue With Divider -->
+          <div class="divider-row">
+            <span class="divider-line"></span>
+            <span class="divider-text">or continue with</span>
+            <span class="divider-line"></span>
+          </div>
+
+          <!-- Footer / Admin Support -->
+          <div class="footer-help">
+            <span class="help-text">dont have account?</span>
+            <a href="contact-admin.html" id="contactAdminLink" class="admin-link">Contact your Administrator</a>
+          </div>
+        </form>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- MODAL: CONTACT ADMINISTRATOR -->
+  <div id="contactAdminModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="adminModalTitle">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="closeAdminModal" aria-label="Tutup popup">&times;</button>
+      <div class="modal-header">
+        <div class="modal-icon-circle">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00b4b6" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <h3 id="adminModalTitle" class="modal-title">Hubungi Administrator Sistem</h3>
+        <p class="modal-desc">Untuk pendaftaran akun baru atau permohonan akses sistem inventory &amp; stocktaking, silakan hubungi tim IT Administrator.</p>
+      </div>
+      
+      <div class="admin-contact-list">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-details">
+            <span class="contact-label">Email IT Support</span>
+            <a href="mailto:admin.it@adityacreatives.co.id" class="contact-value">admin.it@adityacreatives.co.id</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div class="contact-details">
+            <span class="contact-label">WhatsApp IT Helpdesk</span>
+            <span class="contact-value">+62 812-8899-7700 (Ext. 402)</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏢</div>
+          <div class="contact-details">
+            <span class="contact-label">Lokasi Kantor</span>
+            <span class="contact-value">Divisi IT &amp; System - PT Aditya Creatives Manufacturing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 24px;">
+        <button type="button" class="btn-modal-submit" id="closeAdminModalBtn" style="width: 100%;">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="api-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

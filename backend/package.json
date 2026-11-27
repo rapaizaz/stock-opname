@@ -1,0 +1,61 @@
+{
+  "name": "acm-authentication-backend",
+  "version": "1.0.0",
+  "description": "Backend Foundation for PT Aditya Creatives Manufacturing Authentication System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "node scripts/runMigrations.js",
+    "serve:frontend": "node scripts/serveFrontend.js",
+    "test": "node tests/test_phase2.js",
+    "test:phase1": "node tests/test_phase1.js",
+    "test:phase3": "node tests/test_phase3.js",
+    "test:dashboard": "node tests/test_dashboard.js",
+    "test:laporan": "node tests/test_laporan.js",
+    "test:detail-opname": "node tests/test_detail_opname.js",
+    "test:data-barang": "node tests/test_data_barang.js",
+    "test:user-management": "node tests/test_user_management.js",
+    "test:phase02:db": "node tests/test_phase02_db.js",
+    "test:phase02:inventory": "node tests/test_phase02_inventory.js",
+    "test:phase02:excel": "node tests/test_phase02_excel.js",
+    "test:phase02:otp": "node tests/test_phase02_otp.js",
+    "test:phase02:approval": "node tests/test_phase02_approval.js",
+    "test:barcode": "node tests/test_barcode_scanner.js",
+    "test:warehouse": "node tests/test_warehouse_management.js",
+    "test:profile": "node tests/test_account_profile.js",
+    "test:stock-opname": "node tests/test_stock_opname_list.js",
+    "test:all": "node tests/test_phase1.js && node tests/test_phase2.js && node tests/test_phase3.js && node tests/test_dashboard.js && node tests/test_laporan.js && node tests/test_detail_opname.js && node tests/test_data_barang.js && node tests/test_user_management.js && node tests/test_phase02_db.js && node tests/test_phase02_inventory.js && node tests/test_phase02_excel.js && node tests/test_phase02_otp.js && node tests/test_phase02_approval.js && node tests/test_barcode_scanner.js && node tests/test_warehouse_management.js && node tests/test_account_profile.js && node tests/test_stock_opname_list.js"
+  },
+  "keywords": [
+    "authentication",
+    "express",
+    "mysql",
+    "pt-aditya-creatives-manufacturing"
+  ],
+  "author": "PT Aditya Creatives Manufacturing",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "chart.js": "^4.6.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "html5-qrcode": "^2.3.8",
+    "lightweight-charts": "5.3.0",
+    "mysql2": "^3.12.0",
+    "nodemailer": "^10.5.0",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "socket.io-client": "^4.8.4"
+  }
+}
